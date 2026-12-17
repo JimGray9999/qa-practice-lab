@@ -28,17 +28,23 @@ const { id, title = 'Checklist', items } = Astro.props;
 </section>
 
 <script>
+  // Storage can be unavailable (private mode, sandboxed frames); the page still works without it.
+  const store = {
+    get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k: string, v: string) { try { localStorage.setItem(k, v); } catch {} },
+    del(k: string) { try { localStorage.removeItem(k); } catch {} },
+  };
   const KEY = 'qpl-checklist:';
   for (const list of document.querySelectorAll<HTMLElement>('.qpl-checklist')) {
     const id = list.dataset.checklistId!;
     const boxes = [...list.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
     const progress = list.querySelector<HTMLElement>('.qpl-progress')!;
-    const saved: number[] = JSON.parse(localStorage.getItem(KEY + id) ?? '[]');
+    const saved: number[] = (() => { try { return JSON.parse(store.get(KEY + id) ?? '[]'); } catch { return []; } })();
     boxes.forEach((b) => (b.checked = saved.includes(Number(b.dataset.index))));
 
     const update = () => {
       const done = boxes.filter((b) => b.checked);
-      localStorage.setItem(KEY + id, JSON.stringify(done.map((b) => Number(b.dataset.index))));
+      store.set(KEY + id, JSON.stringify(done.map((b) => Number(b.dataset.index))));
       progress.textContent =
         done.length === boxes.length ? `All ${boxes.length} done. Nice work.` : `${done.length} of ${boxes.length} done`;
     };

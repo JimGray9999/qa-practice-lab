@@ -50,6 +50,12 @@ const { id, title = 'Check your understanding', questions } = Astro.props;
 </section>
 
 <script>
+  // Storage can be unavailable (private mode, sandboxed frames); the page still works without it.
+  const store = {
+    get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k: string, v: string) { try { localStorage.setItem(k, v); } catch {} },
+    del(k: string) { try { localStorage.removeItem(k); } catch {} },
+  };
   const KEY = 'qpl-quiz:';
   for (const quiz of document.querySelectorAll<HTMLElement>('.qpl-quiz')) {
     const id = quiz.dataset.quizId!;
@@ -57,7 +63,7 @@ const { id, title = 'Check your understanding', questions } = Astro.props;
     const score = quiz.querySelector<HTMLElement>('.qpl-score')!;
 
     const restore = () => {
-      const saved: Record<string, string> = JSON.parse(localStorage.getItem(KEY + id) ?? '{}');
+      const saved: Record<string, string> = (() => { try { return JSON.parse(store.get(KEY + id) ?? '{}'); } catch { return {}; } })();
       items.forEach((li, qi) => {
         const v = saved[qi];
         if (v !== undefined) {
@@ -72,7 +78,7 @@ const { id, title = 'Check your understanding', questions } = Astro.props;
         const picked = li.querySelector<HTMLInputElement>('input:checked');
         if (picked) state[qi] = picked.value;
       });
-      localStorage.setItem(KEY + id, JSON.stringify(state));
+      store.set(KEY + id, JSON.stringify(state));
     };
 
     quiz.addEventListener('change', save);
@@ -100,7 +106,7 @@ const { id, title = 'Check your understanding', questions } = Astro.props;
     });
 
     quiz.querySelector('.qpl-reset')!.addEventListener('click', () => {
-      localStorage.removeItem(KEY + id);
+      store.del(KEY + id);
       quiz.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
       items.forEach((li) => {
         li.classList.remove('is-right', 'is-wrong');
