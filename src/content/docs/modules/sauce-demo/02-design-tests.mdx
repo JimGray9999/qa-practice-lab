@@ -1,0 +1,177 @@
+---
+title: 2. Design tests with black-box techniques
+description: Turn your exploration notes into designed test cases using partitions, boundaries, decision tables and state transitions.
+sidebar:
+  label: '2. Design tests'
+---
+
+import Checklist from '../../../../components/Checklist.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Syllabus links:** 4.2.1 Equivalence partitioning (FL-4.2.1), 4.2.2 Boundary value analysis (FL-4.2.2), 4.2.3
+Decision table testing (FL-4.2.3), 4.2.4 State transition testing (FL-4.2.4)
+
+**Time:** about 60 minutes
+
+## Why design tests at all?
+
+Exploring finds surprises. Designing tests gives you **coverage you can explain**: you can say what you tested, why
+those cases and not others, and what you deliberately left out. The four black-box techniques below work from the
+behaviour of the app, not its code, which suits Sauce Demo because you cannot see its source while testing.
+
+<Aside title="About expected results">
+  Sauce Demo has no published specification, so write the expected result a sensible product owner would want. When
+  the app does something else, you have either a defect or a question for the product owner. Both are useful
+  findings.
+</Aside>
+
+## 1. Equivalence partitioning: the login form
+
+Equivalence partitioning splits the possible inputs into groups (partitions) that the app should treat the same
+way. You then test one value from each partition, on the reasoning that if one member works, the others should too.
+
+For the **username** field, useful partitions are:
+
+| Partition | Example | Expected behaviour |
+| --- | --- | --- |
+| Valid, active account | `standard_user` | Logs in to the products page |
+| Valid but locked account | `locked_out_user` | Stays on login, shows a "locked out" error |
+| Unknown username | `nobody_here` | Stays on login, shows a "do not match" error |
+| Empty | (blank) | Stays on login, shows "username is required" |
+
+Notice that "valid account" was split in two because the app treats locked and active accounts differently. Finding
+partitions like that is the real skill: the boundaries between partitions come from behaviour, not from data types.
+
+**Your turn:** list the partitions for the **password** field, assuming a valid username. Aim for three.
+
+## 2. Boundary value analysis: the cart badge
+
+Boundary value analysis applies when partitions are ordered, such as numbers or counts. Defects cluster at the
+edges, so you test the values on each side of every boundary.
+
+Sauce Demo sells six products, and the cart icon shows a badge with the number of items. That gives an ordered
+range of 0 to 6 items with two interesting edges:
+
+- **0 items:** the badge should not show at all.
+- **1 item:** the badge should appear and read 1.
+- **6 items:** the badge should read 6 (every product added).
+
+Using two-value boundary analysis, the test values are **0 and 1** at the lower edge and **6** at the upper edge
+(there is no seventh product, so the value above 6 cannot be reached through the interface). Also test the return
+trip: remove the last item and confirm the badge disappears rather than showing 0.
+
+## 3. Decision table testing: checkout details
+
+The first checkout page asks for first name, last name and postal code. When rules combine conditions, a decision
+table makes sure you consider every combination.
+
+| Rule | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| First name given | Y | Y | Y | Y | N | N | N | N |
+| Last name given | Y | Y | N | N | Y | Y | N | N |
+| Postal code given | Y | N | Y | N | Y | N | Y | N |
+| **Continue to overview** | X | | | | | | | |
+| **Show an error** | | X | X | X | X | X | X | X |
+
+Eight rules is manageable. In bigger tables you would collapse rules whose outcome does not depend on a condition.
+Here, try it: if the app reports only the **first** missing field, rules 5 to 8 all show the same first-name error,
+so they collapse into one rule with "first name given = N" and the other two conditions marked "don't care".
+
+**Your turn:** run rules 1 to 8, record the exact error text each time, and decide whether the app reports one
+missing field or all of them. Then write the collapsed table that matches what you saw.
+
+## 4. State transition testing: the shopping journey
+
+State transition testing models the app as states and the events that move between them. Sauce Demo's journey is a
+neat chain of states:
+
+```text
+Logged out --login--> Products --open cart--> Cart --checkout--> Your information
+Your information --continue--> Overview --finish--> Complete --back home--> Products
+Any logged-in state --logout--> Logged out
+Your information --cancel--> Cart        Overview --cancel--> Products
+```
+
+The simplest coverage target is **all states**: visit every state at least once. A stronger one is **all valid
+transitions**: exercise every arrow. The most revealing tests often try **invalid transitions**, such as:
+
+- Typing the products page address while logged out.
+- Using the browser back button after finishing an order.
+- Opening the overview page address directly with an empty cart.
+
+Write down what should happen for each, then try it.
+
+## Put it together
+
+<Checklist
+  id="sauce-demo-design"
+  title="Design deliverables"
+  items={[
+    'Password partitions written with one example each',
+    'Username partitions tested, results recorded',
+    'Cart badge boundaries 0, 1 and 6 tested, plus removing the last item',
+    'All eight decision table rules run and error texts recorded',
+    'Collapsed decision table written to match observed behaviour',
+    'State diagram drawn with every valid transition',
+    'At least three invalid transitions tried and results recorded',
+    'Any mismatch written up as a possible defect or a question',
+  ]}
+/>
+
+<Quiz
+  id="sauce-demo-design"
+  questions={[
+    {
+      q: 'Why does "valid username" split into two partitions for Sauce Demo login?',
+      options: [
+        'Because usernames have different lengths',
+        'Because the app treats active and locked accounts differently',
+        'Because one username contains an underscore',
+        'Because boundary analysis requires at least two values',
+      ],
+      answer: 1,
+      explain:
+        'Partitions are defined by how the app is expected to behave. A locked account produces different behaviour from an active one, so it belongs in its own partition.',
+      lo: 'FL-4.2.1',
+    },
+    {
+      q: 'Using two-value boundary analysis on a cart that holds 0 to 6 items, which set covers the lower boundary?',
+      options: ['0 and 1', '1 and 2', '-1 and 0', '0 only'],
+      answer: 0,
+      explain:
+        'Two-value boundary analysis tests the boundary value and its closest neighbour in the adjacent partition. Here the edge is between "empty" (0) and "has items" (1).',
+      lo: 'FL-4.2.2',
+    },
+    {
+      q: 'A decision table has three yes or no conditions. How many rules does the full table have before collapsing?',
+      options: ['3', '6', '8', '9'],
+      answer: 2,
+      explain: 'Each condition doubles the combinations: 2 x 2 x 2 = 8 rules.',
+      lo: 'FL-4.2.3',
+    },
+    {
+      q: 'Opening the products page address while logged out is an example of testing what?',
+      options: [
+        'A valid transition',
+        'An invalid transition',
+        'A boundary value',
+        'Statement coverage',
+      ],
+      answer: 1,
+      explain:
+        'In the state model there is no arrow from "Logged out" straight to "Products" except through login. Trying it tests an invalid transition, which the app should reject.',
+      lo: 'FL-4.2.4',
+    },
+    {
+      q: 'Which coverage target is stronger for state transition testing?',
+      options: ['All states', 'All valid transitions', 'They are always equal', 'Neither, only invalid transitions count'],
+      answer: 1,
+      explain:
+        'Covering every valid transition also visits every state, but visiting every state does not exercise every transition.',
+      lo: 'FL-4.2.4',
+    },
+  ]}
+/>
+
+**Next:** [3. Automate the best cases with Playwright](../03-automate-with-playwright/)

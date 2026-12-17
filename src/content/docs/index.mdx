@@ -1,0 +1,40 @@
+---
+title: QA Practice Lab
+description: Free, hands-on software testing lessons aligned with the ISTQB Foundation Level syllabus.
+template: splash
+hero:
+  tagline: Learn software testing by doing it. Short lessons, real practice apps, and quizzes that check your understanding as you go.
+  actions:
+    - text: Start the Sauce Demo lab
+      link: modules/sauce-demo/01-explore-the-app/
+      icon: right-arrow
+    - text: See the full roadmap
+      link: roadmap/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## How this site works
+
+<CardGrid>
+  <Card title="Aligned with the ISTQB Foundation syllabus" icon="open-book">
+    Each lesson names the syllabus section and learning objective codes it covers (for example FL-4.2.2), so you can
+    read the official syllabus alongside it. The lessons are written fresh; they are not a copy of the syllabus.
+  </Card>
+  <Card title="Practice on real demo apps" icon="laptop">
+    Hands-on labs use public practice sites built for testers, starting with Sauce Demo. You test a real web app,
+    not a slide.
+  </Card>
+  <Card title="Manual first, then automation" icon="setting">
+    Each lab starts with exploring and designing tests by hand, then automates the best of them with Playwright and
+    TypeScript.
+  </Card>
+  <Card title="Your progress stays with you" icon="approve-check">
+    Quizzes and checklists remember your answers in your own browser. There are no accounts and nothing is sent
+    anywhere.
+  </Card>
+</CardGrid>
+
+This is an independent, free learning resource. It is not an accredited ISTQB training course, and it is not
+affiliated with ISTQB or Sauce Labs. See [Attribution](about/attribution/) for details.

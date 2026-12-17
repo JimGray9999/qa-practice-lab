@@ -1,0 +1,115 @@
+---
+/**
+ * A small self-checking quiz. Answers stay in the learner's browser (localStorage);
+ * nothing is sent anywhere.
+ */
+export interface Question {
+  q: string;
+  options: string[];
+  answer: number; // index into options
+  explain: string;
+  lo?: string; // syllabus learning objective code, e.g. FL-4.2.2
+}
+interface Props {
+  id: string;
+  title?: string;
+  questions: Question[];
+}
+const { id, title = 'Check your understanding', questions } = Astro.props;
+---
+
+<section class="qpl-quiz" data-quiz-id={id}>
+  <h3>{title}</h3>
+  <ol>
+    {
+      questions.map((item, qi) => (
+        <li class="qpl-q" data-answer={item.answer}>
+          <p class="qpl-prompt">
+            {item.q}
+            {item.lo && <span class="qpl-lo">{item.lo}</span>}
+          </p>
+          <div class="qpl-options" role="radiogroup">
+            {item.options.map((opt, oi) => (
+              <label>
+                <input type="radio" name={`${id}-q${qi}`} value={oi} />
+                <span>{opt}</span>
+              </label>
+            ))}
+          </div>
+          <p class="qpl-feedback" aria-live="polite" hidden />
+          <p class="qpl-explain" hidden>{item.explain}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="qpl-actions">
+    <button type="button" class="qpl-check">Check answers</button>
+    <button type="button" class="qpl-reset">Start over</button>
+    <span class="qpl-score" aria-live="polite"></span>
+  </div>
+</section>
+
+<script>
+  const KEY = 'qpl-quiz:';
+  for (const quiz of document.querySelectorAll<HTMLElement>('.qpl-quiz')) {
+    const id = quiz.dataset.quizId!;
+    const items = [...quiz.querySelectorAll<HTMLElement>('.qpl-q')];
+    const score = quiz.querySelector<HTMLElement>('.qpl-score')!;
+
+    const restore = () => {
+      const saved: Record<string, string> = JSON.parse(localStorage.getItem(KEY + id) ?? '{}');
+      items.forEach((li, qi) => {
+        const v = saved[qi];
+        if (v !== undefined) {
+          const input = li.querySelector<HTMLInputElement>(`input[value="${v}"]`);
+          if (input) input.checked = true;
+        }
+      });
+    };
+    const save = () => {
+      const state: Record<number, string> = {};
+      items.forEach((li, qi) => {
+        const picked = li.querySelector<HTMLInputElement>('input:checked');
+        if (picked) state[qi] = picked.value;
+      });
+      localStorage.setItem(KEY + id, JSON.stringify(state));
+    };
+
+    quiz.addEventListener('change', save);
+
+    quiz.querySelector('.qpl-check')!.addEventListener('click', () => {
+      let right = 0;
+      items.forEach((li) => {
+        const picked = li.querySelector<HTMLInputElement>('input:checked');
+        const fb = li.querySelector<HTMLElement>('.qpl-feedback')!;
+        const ex = li.querySelector<HTMLElement>('.qpl-explain')!;
+        fb.hidden = false;
+        li.classList.remove('is-right', 'is-wrong');
+        if (!picked) {
+          fb.textContent = 'Pick an answer first.';
+          ex.hidden = true;
+          return;
+        }
+        const ok = Number(picked.value) === Number(li.dataset.answer);
+        if (ok) right++;
+        li.classList.add(ok ? 'is-right' : 'is-wrong');
+        fb.textContent = ok ? 'Correct.' : 'Not quite.';
+        ex.hidden = false;
+      });
+      score.textContent = `${right} of ${items.length} correct`;
+    });
+
+    quiz.querySelector('.qpl-reset')!.addEventListener('click', () => {
+      localStorage.removeItem(KEY + id);
+      quiz.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
+      items.forEach((li) => {
+        li.classList.remove('is-right', 'is-wrong');
+        li.querySelector<HTMLElement>('.qpl-feedback')!.hidden = true;
+        li.querySelector<HTMLElement>('.qpl-explain')!.hidden = true;
+      });
+      score.textContent = '';
+    });
+
+    restore();
+  }
+</script>

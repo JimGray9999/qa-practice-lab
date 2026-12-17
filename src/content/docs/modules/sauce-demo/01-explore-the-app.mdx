@@ -1,0 +1,153 @@
+---
+title: 1. Explore the app
+description: Get to know Sauce Demo with a time-boxed exploratory session and a checklist.
+sidebar:
+  label: '1. Explore the app'
+---
+
+import Checklist from '../../../../components/Checklist.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Syllabus links:** 4.4.1 Error guessing (FL-4.4.1), 4.4.2 Exploratory testing (FL-4.4.2), 4.4.3 Checklist-based
+testing (FL-4.4.3), 1.4.1 Test activities (FL-1.4.1)
+
+**Time:** about 45 minutes
+
+## What you will do
+
+Before you can design good tests for an app, you need a mental model of it: what it does, who uses it, and where it
+might break. In this lesson you build that model by exploring Sauce Demo in one focused session, guided by a
+charter, and you leave with notes that feed the next lesson.
+
+## Meet the app
+
+[Sauce Demo](https://www.saucedemo.com/) is a small online shop, branded "Swag Labs", that Sauce Labs publishes so
+testers have something realistic to practise on. The main flow is short:
+
+1. Log in.
+2. Browse and sort products.
+3. Add products to the cart.
+4. Check out: enter your details, review the order, finish.
+
+The login page lists the accepted usernames and the shared password. Read them from the page itself, because the
+site's owner can change them. At the time of writing they include a normal account (`standard_user`) and several
+accounts that misbehave on purpose, such as one that is locked out and others that show visual or timing problems.
+Those accounts are a gift to a tester: each one is a known way the app can fail.
+
+<Aside type="caution" title="Be a good neighbour">
+  Sauce Demo is shared by thousands of learners. Explore and test at a human pace. Never run load or stress tests
+  against it.
+</Aside>
+
+## Exploratory testing in one paragraph
+
+Exploratory testing means designing, running and evaluating tests at the same time, while you learn about the
+product. It is not random clicking. You work to a **charter** (a short mission), inside a **time box**, and you keep
+**notes** so that what you learned is not lost. It shines when the specification is thin, time is short, or you want
+to complement scripted tests with human curiosity.
+
+## Your charter
+
+> **Explore** the shopping flow from login to order confirmation, **with** at least three different accounts,
+> **to discover** how the app behaves when things go right, when they go wrong, and where accounts differ.
+
+Set a timer for 30 minutes. Keep a simple notes file with three headings: **Observations**, **Questions** and
+**Possible defects**. For each possible defect, write the account, the steps and what you expected compared with
+what happened.
+
+## Use a checklist so you do not miss the basics
+
+Checklist-based testing gives you a reminder list of conditions to cover, built from experience. Tick items off as
+you go. Your ticks are saved in this browser, so you can come back later.
+
+<Checklist
+  id="sauce-demo-explore"
+  title="Exploration checklist"
+  items={[
+    'Log in with the normal account and reach the products page',
+    'Try to log in with each special account and note what is different',
+    'Try logging in with an empty username, an empty password, and a wrong password',
+    'Sort products by every option and check the order is right',
+    'Open a product detail page and return to the list',
+    'Add and remove products from both the list and the detail page',
+    'Watch the cart badge count as you add and remove items',
+    'Start checkout with an empty form and read each error message',
+    'Complete a full order and read the confirmation page',
+    'Use the menu: About, Logout and Reset App State',
+    'Use the browser back button in the middle of checkout',
+    'Write down at least three questions you would ask the product owner',
+  ]}
+/>
+
+## Error guessing: where would you bet on a bug?
+
+Error guessing uses your experience of how software usually fails to predict where this app might fail. Before you
+start the timer, write down five guesses. Some common ones for shops:
+
+- Totals that do not match the items (tax, rounding, removed items still counted).
+- State that survives when it should not, such as a cart that persists after logout or reset.
+- Required fields that accept only spaces.
+- Pages reachable by typing their address without logging in.
+
+After the session, check which guesses paid off. That feedback is how your error guessing gets sharper.
+
+## Wrap up
+
+You should finish with a notes file that holds observations, questions and possible defects. Keep it: lesson 2 turns
+those observations into designed test cases.
+
+<Quiz
+  id="sauce-demo-explore"
+  questions={[
+    {
+      q: 'Which statement best describes exploratory testing?',
+      options: [
+        'Clicking around at random until something breaks',
+        'Designing, running and evaluating tests at the same time while learning about the product',
+        'Running a fixed script of test cases written in advance',
+        'Testing done only by end users after release',
+      ],
+      answer: 1,
+      explain:
+        'Exploratory testing is structured by a charter and a time box. Test design and execution happen together, informed by what you learn as you go.',
+      lo: 'FL-4.4.2',
+    },
+    {
+      q: 'What is the main purpose of a charter in an exploratory session?',
+      options: [
+        'To list every step the tester must follow',
+        'To record the defects found',
+        'To give the session a focused mission so effort is not scattered',
+        'To get sign-off from the customer before testing',
+      ],
+      answer: 2,
+      explain:
+        'A charter states what to explore, with what resources, to discover what. It focuses the session without scripting it.',
+      lo: 'FL-4.4.2',
+    },
+    {
+      q: 'You list "required fields that accept only spaces" before you start testing. Which technique is that?',
+      options: ['Error guessing', 'Boundary value analysis', 'Statement testing', 'Decision table testing'],
+      answer: 0,
+      explain:
+        'Predicting likely mistakes from experience of how software tends to fail is error guessing, an experience-based technique.',
+      lo: 'FL-4.4.1',
+    },
+    {
+      q: 'Why use a checklist alongside exploration?',
+      options: [
+        'It guarantees that every defect is found',
+        'It reminds you of important conditions to cover, drawn from experience',
+        'It replaces the need to take notes',
+        'It is required before any automation can start',
+      ],
+      answer: 1,
+      explain:
+        'Checklists capture experience as reminders. They improve consistency but, like any technique, cannot prove the absence of defects.',
+      lo: 'FL-4.4.3',
+    },
+  ]}
+/>
+
+**Next:** [2. Design tests with black-box techniques](../02-design-tests/)

@@ -1,0 +1,48 @@
+---
+/**
+ * A tickable checklist that remembers progress in the learner's browser (localStorage).
+ */
+interface Props {
+  id: string;
+  title?: string;
+  items: string[];
+}
+const { id, title = 'Checklist', items } = Astro.props;
+---
+
+<section class="qpl-checklist" data-checklist-id={id}>
+  <h3>{title}</h3>
+  <ul>
+    {
+      items.map((text, i) => (
+        <li>
+          <label>
+            <input type="checkbox" data-index={i} />
+            <span>{text}</span>
+          </label>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="qpl-progress" aria-live="polite"></p>
+</section>
+
+<script>
+  const KEY = 'qpl-checklist:';
+  for (const list of document.querySelectorAll<HTMLElement>('.qpl-checklist')) {
+    const id = list.dataset.checklistId!;
+    const boxes = [...list.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+    const progress = list.querySelector<HTMLElement>('.qpl-progress')!;
+    const saved: number[] = JSON.parse(localStorage.getItem(KEY + id) ?? '[]');
+    boxes.forEach((b) => (b.checked = saved.includes(Number(b.dataset.index))));
+
+    const update = () => {
+      const done = boxes.filter((b) => b.checked);
+      localStorage.setItem(KEY + id, JSON.stringify(done.map((b) => Number(b.dataset.index))));
+      progress.textContent =
+        done.length === boxes.length ? `All ${boxes.length} done. Nice work.` : `${done.length} of ${boxes.length} done`;
+    };
+    list.addEventListener('change', update);
+    update();
+  }
+</script>

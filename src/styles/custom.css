@@ -1,0 +1,51 @@
+.qpl-quiz,
+.qpl-checklist {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-block: 1.5rem;
+  background: var(--sl-color-gray-7, var(--sl-color-black));
+}
+.qpl-quiz ol,
+.qpl-checklist ul {
+  padding-inline-start: 1.25rem;
+}
+.qpl-checklist ul {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.qpl-options {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 0.5rem;
+}
+.qpl-options label,
+.qpl-checklist label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  cursor: pointer;
+}
+.qpl-lo {
+  font-size: var(--sl-text-xs);
+  margin-inline-start: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  color: var(--sl-color-gray-2);
+  white-space: nowrap;
+}
+.qpl-q.is-right .qpl-feedback { color: var(--sl-color-green); }
+.qpl-q.is-wrong .qpl-feedback { color: var(--sl-color-red); }
+.qpl-explain { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+.qpl-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.qpl-actions button {
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+  cursor: pointer;
+}
+.qpl-actions .qpl-reset { border-color: var(--sl-color-gray-5); background: transparent; }
+.qpl-progress, .qpl-score { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }

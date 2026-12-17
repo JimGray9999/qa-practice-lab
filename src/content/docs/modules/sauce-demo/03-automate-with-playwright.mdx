@@ -1,0 +1,246 @@
+---
+title: 3. Automate with Playwright
+description: Turn your designed test cases into maintainable Playwright tests in TypeScript.
+sidebar:
+  label: '3. Automate with Playwright'
+---
+
+import Checklist from '../../../../components/Checklist.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Syllabus links:** 6.1 Tool support for testing (FL-6.1.1), 6.2 Benefits and risks of test automation (FL-6.2.1),
+5.1.6 Test pyramid (FL-5.1.6), 2.2.3 Regression testing (FL-2.2.3)
+
+**Time:** about 90 minutes
+
+## Which tests are worth automating?
+
+Not every test you designed should become an automated test. Good candidates are checks you will want to repeat on
+every change (regression tests), that have a clear expected result, and that are stable. From lesson 2, strong picks
+are the login partitions, the cart badge boundaries and one full checkout. The exploratory session itself is not a
+candidate: its value came from a human noticing things.
+
+Keep the test pyramid in mind too. UI tests like these sit near the top: they are the slowest and most fragile kind,
+so a real project would have many more unit and API tests underneath and only a few end-to-end journeys like ours.
+
+## Set up a project
+
+<Steps>
+
+1. Install [Node.js](https://nodejs.org/) (the current LTS release is fine).
+
+2. Create a folder and install Playwright Test with its browsers:
+
+   ```bash
+   mkdir sauce-demo-tests && cd sauce-demo-tests
+   npm init -y
+   npm install -D @playwright/test
+   npx playwright install chromium
+   ```
+
+3. Add a `playwright.config.ts`. Two settings matter for this site: `baseURL`, so tests can say `page.goto('/')`, and
+   `testIdAttribute`, because Sauce Demo labels its elements with `data-test` attributes.
+
+   ```ts title="playwright.config.ts"
+   import { defineConfig, devices } from '@playwright/test';
+
+   export default defineConfig({
+     testDir: './tests',
+     workers: 1, // be gentle with a shared public site
+     use: {
+       baseURL: 'https://www.saucedemo.com',
+       testIdAttribute: 'data-test',
+     },
+     projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+   });
+   ```
+
+</Steps>
+
+<Aside title="Complete example code">
+  Everything in this lesson is in the `examples/` folder of this site's repository, ready to run with
+  `npm run test:e2e`.
+</Aside>
+
+## Your first test
+
+```ts title="tests/login.spec.ts"
+import { test, expect } from '@playwright/test';
+
+test('valid active account reaches the products page', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('username').fill('standard_user');
+  await page.getByTestId('password').fill('secret_sauce');
+  await page.getByTestId('login-button').click();
+  await expect(page).toHaveURL(/inventory/);
+});
+```
+
+Run it with `npx playwright test`. Then make it fail on purpose (change the expected URL) and read the error
+report. Seeing a test fail for the right reason is how you know it can catch a real problem.
+
+Two habits to notice:
+
+- **Locators by test id, role or text, not by CSS position.** `getByTestId('login-button')` keeps working if the
+  layout changes. A selector like `div > form > input:nth-child(3)` does not.
+- **Web-first assertions.** `await expect(...).toHaveURL()` waits and retries until the condition holds or times
+  out, so you rarely need manual waits or sleeps.
+
+## One test per partition
+
+Your partitions from lesson 2 map neatly onto a data-driven test. Each row is one partition; adding a partition later
+means adding one line.
+
+```ts title="tests/login.spec.ts"
+const rejected = [
+  { partition: 'locked account', username: 'locked_out_user', password: 'secret_sauce', message: /locked out/i },
+  { partition: 'unknown username', username: 'nobody_here', password: 'secret_sauce', message: /do not match/i },
+  { partition: 'empty username', username: '', password: 'secret_sauce', message: /username is required/i },
+  { partition: 'empty password', username: 'standard_user', password: '', message: /password is required/i },
+];
+
+for (const c of rejected) {
+  test(`${c.partition} stays on login with an error`, async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('username').fill(c.username);
+    await page.getByTestId('password').fill(c.password);
+    await page.getByTestId('login-button').click();
+    await expect(page.getByTestId('error')).toContainText(c.message);
+  });
+}
+```
+
+## Page objects: keep the how in one place
+
+Once several tests log in, repeating the three login lines everywhere becomes a maintenance cost: if a locator
+changes, you fix it in many files. A **page object** gathers a page's locators and actions into one class.
+
+```ts title="pages/LoginPage.ts"
+import { expect, type Locator, type Page } from '@playwright/test';
+
+export class LoginPage {
+  readonly username: Locator;
+  readonly password: Locator;
+  readonly submit: Locator;
+  readonly error: Locator;
+
+  constructor(private readonly page: Page) {
+    this.username = page.getByTestId('username');
+    this.password = page.getByTestId('password');
+    this.submit = page.getByTestId('login-button');
+    this.error = page.getByTestId('error');
+  }
+
+  async goto() {
+    await this.page.goto('/');
+  }
+
+  async login(username: string, password: string) {
+    await this.username.fill(username);
+    await this.password.fill(password);
+    await this.submit.click();
+  }
+}
+```
+
+Tests now read like the test case they came from: `await login.login('locked_out_user', 'secret_sauce')`.
+
+## Automate the boundaries and the journey
+
+Using the same pattern, write:
+
+- **Cart badge boundaries:** 0 items (no badge), 1 item (badge reads 1), 6 items (badge reads 6), then remove the
+  last item and confirm the badge disappears. Each test starts from a fresh browser context, so each one begins with
+  an empty cart.
+- **One full checkout:** login, add a product, cart, your information, overview, finish, confirmation. This single
+  test visits every state in your lesson 2 diagram.
+
+Compare your versions with `examples/tests/cart-badge.spec.ts` and `examples/tests/checkout.spec.ts`.
+
+<Aside type="caution" title="Locators can change">
+  The test ids used here match the site when this lesson was written. If a locator stops matching, open the page,
+  inspect the element and update the page object. That small fix is exactly why page objects exist.
+</Aside>
+
+## Benefits and risks, in practice
+
+Automation gives you speed, repeatability and objective, consistent checks on every run. It also has costs that are
+easy to underestimate: writing and maintaining scripts, investigating flaky failures, and the risk of trusting a green
+run that checks the wrong thing. A fair rule of thumb is to automate where repetition pays back the maintenance, and
+keep humans on the work that needs judgement.
+
+<Checklist
+  id="sauce-demo-automate"
+  title="Automation deliverables"
+  items={[
+    'Project set up and the first test passing',
+    'First test made to fail on purpose, and the failure report read',
+    'Data-driven login test covering every partition',
+    'LoginPage page object used by all login steps',
+    'Cart badge boundary tests for 0, 1 and 6 items, plus removing the last item',
+    'One full checkout test',
+    'Whole suite run with one worker and all tests green',
+  ]}
+/>
+
+<Quiz
+  id="sauce-demo-automate"
+  questions={[
+    {
+      q: 'Which of these is the weakest candidate for automation?',
+      options: [
+        'The login partition checks',
+        'The cart badge boundary checks',
+        'A time-boxed exploratory session',
+        'A full checkout regression test',
+      ],
+      answer: 2,
+      explain:
+        'Exploratory testing relies on human observation and learning as you go. Repeatable checks with clear expected results are the ones that automate well.',
+      lo: 'FL-6.2.1',
+    },
+    {
+      q: 'Why prefer getByTestId("login-button") over a positional CSS selector?',
+      options: [
+        'It runs faster in every browser',
+        'It keeps working when the page layout changes',
+        'It is the only locator Playwright supports',
+        'It removes the need for assertions',
+      ],
+      answer: 1,
+      explain:
+        'Test ids and roles describe what an element is, not where it sits. Layout changes break positional selectors and leave semantic locators working.',
+      lo: 'FL-6.2.1',
+    },
+    {
+      q: 'Where do end-to-end UI tests like these sit in the test pyramid?',
+      options: [
+        'At the base, as the most numerous tests',
+        'In the middle, alongside unit tests',
+        'Near the top, as fewer, slower tests',
+        'Outside the pyramid entirely',
+      ],
+      answer: 2,
+      explain:
+        'The pyramid puts many fast, isolated tests at the bottom and fewer slow, broad tests at the top. UI end-to-end tests belong near the top.',
+      lo: 'FL-5.1.6',
+    },
+    {
+      q: 'Which is a risk of test automation?',
+      options: [
+        'Tests run the same way every time',
+        'Effort to maintain scripts is underestimated',
+        'Results can be compared objectively',
+        'Regression checks can run on every change',
+      ],
+      answer: 1,
+      explain:
+        'Consistency, objectivity and frequent regression runs are benefits. Underestimating the effort to build and maintain scripts is a classic risk.',
+      lo: 'FL-6.2.1',
+    },
+  ]}
+/>
+
+**Up next on the roadmap:** a defect reporting lab that uses the demo's deliberately faulty accounts. See the
+[roadmap](../../../roadmap/).
