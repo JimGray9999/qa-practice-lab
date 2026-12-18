@@ -69,9 +69,9 @@ practice site. Override the target or the demo accounts with `SAUCE_DEMO_URL`, `
 
 The workflow sets the site URL and base path from the repository name, so renaming the repo needs no code change.
 
-## Licence
+## License
 
 - Code (including `examples/` and code samples in lessons): [MIT](LICENSE)
 - Lesson text and quizzes: [CC BY 4.0](LICENSE-CONTENT.md)
 
-The ISTQB® syllabus and the Sauce Demo app are not covered by these licences; see `LICENSE-CONTENT.md`.
+The ISTQB® syllabus and the Sauce Demo app are not covered by these licenses; see `LICENSE-CONTENT.md`.

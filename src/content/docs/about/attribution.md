@@ -21,15 +21,15 @@ prepare you under any ISTQB accreditation, and it is not endorsed by or affiliat
 
 The hands-on lab uses [Sauce Demo](https://www.saucedemo.com/), a public practice web shop published by Sauce Labs
 for people learning test automation. This site is not affiliated with or endorsed by Sauce Labs. Please be a good
-neighbour: run automated tests against it at a modest pace (one worker, no load or stress testing).
+neighbor: run automated tests against it at a modest pace (one worker, no load or stress testing).
 
 ## Your data
 
 Quiz answers and checklist ticks are stored only in your own browser using local storage. The site has no accounts,
 no tracking scripts and no forms that send data anywhere.
 
-## Licences
+## Licenses
 
 Lesson text and quizzes on this site are shared under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site's code, including the example tests, is under the
-MIT licence. Neither licence covers the ISTQB® syllabus or the Sauce Demo app.
+MIT license. Neither license covers the ISTQB® syllabus or the Sauce Demo app.

@@ -18,7 +18,7 @@ Decision table testing (FL-4.2.3), 4.2.4 State transition testing (FL-4.2.4)
 
 Exploring finds surprises. Designing tests gives you **coverage you can explain**: you can say what you tested, why
 those cases and not others, and what you deliberately left out. The four black-box techniques below work from the
-behaviour of the app, not its code, which suits Sauce Demo because you cannot see its source while testing.
+behavior of the app, not its code, which suits Sauce Demo because you cannot see its source while testing.
 
 <Aside title="About expected results">
   Sauce Demo has no published specification, so write the expected result a sensible product owner would want. When
@@ -33,7 +33,7 @@ way. You then test one value from each partition, on the reasoning that if one m
 
 For the **username** field, useful partitions are:
 
-| Partition | Example | Expected behaviour |
+| Partition | Example | Expected behavior |
 | --- | --- | --- |
 | Valid, active account | `standard_user` | Logs in to the products page |
 | Valid but locked account | `locked_out_user` | Stays on login, shows a "locked out" error |
@@ -41,7 +41,7 @@ For the **username** field, useful partitions are:
 | Empty | (blank) | Stays on login, shows "username is required" |
 
 Notice that "valid account" was split in two because the app treats locked and active accounts differently. Finding
-partitions like that is the real skill: the boundaries between partitions come from behaviour, not from data types.
+partitions like that is the real skill: the boundaries between partitions come from behavior, not from data types.
 
 **Your turn:** list the partitions for the **password** field, assuming a valid username. Aim for three.
 
@@ -112,7 +112,7 @@ Write down what should happen for each, then try it.
     'Username partitions tested, results recorded',
     'Cart badge boundaries 0, 1 and 6 tested, plus removing the last item',
     'All eight decision table rules run and error texts recorded',
-    'Collapsed decision table written to match observed behaviour',
+    'Collapsed decision table written to match observed behavior',
     'State diagram drawn with every valid transition',
     'At least three invalid transitions tried and results recorded',
     'Any mismatch written up as a possible defect or a question',
@@ -132,7 +132,7 @@ Write down what should happen for each, then try it.
       ],
       answer: 1,
       explain:
-        'Partitions are defined by how the app is expected to behave. A locked account produces different behaviour from an active one, so it belongs in its own partition.',
+        'Partitions are defined by how the app is expected to behave. A locked account produces different behavior from an active one, so it belongs in its own partition.',
       lo: 'FL-4.2.1',
     },
     {
@@ -140,7 +140,7 @@ Write down what should happen for each, then try it.
       options: ['0 and 1', '1 and 2', '-1 and 0', '0 only'],
       answer: 0,
       explain:
-        'Two-value boundary analysis tests the boundary value and its closest neighbour in the adjacent partition. Here the edge is between "empty" (0) and "has items" (1).',
+        'Two-value boundary analysis tests the boundary value and its closest neighbor in the adjacent partition. Here the edge is between "empty" (0) and "has items" (1).',
       lo: 'FL-4.2.2',
     },
     {
