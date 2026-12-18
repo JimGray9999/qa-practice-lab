@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightThemeGalaxy from 'starlight-theme-galaxy';
 
 // GitHub Pages serves a project site at https://<user>.github.io/<repo>/.
 // The deploy workflow sets SITE and BASE_PATH, so renaming the repo needs no code change.
@@ -19,6 +20,7 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: repoUrl }],
       editLink: { baseUrl: `${repoUrl}/edit/main/` },
       customCss: ['./src/styles/custom.css'],
+      plugins: [starlightThemeGalaxy()],
       sidebar: [
         { label: 'Start here', items: [{ label: 'Welcome', link: '/' }, { slug: 'roadmap' }] },
         {
