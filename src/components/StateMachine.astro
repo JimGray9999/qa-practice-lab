@@ -1,0 +1,59 @@
+---
+/**
+ * Click events to drive a small state machine. Tracks which valid transitions you have covered
+ * and flags events that are not allowed in the current state.
+ */
+export interface Transition { from: string; event: string; to: string }
+interface Props { id: string; title: string; start: string; events: string[]; transitions: Transition[]; lo?: string }
+const { id, title, start, events, transitions, lo } = Astro.props;
+---
+
+<section class="qpl-box qpl-sm" data-id={id}>
+  <h3>{title}{lo && <span class="qpl-lo">{lo}</span>}</h3>
+  <p>Current state: <strong class="qpl-sm-state">{start}</strong></p>
+  <div class="qpl-actions qpl-sm-events">
+    {events.map((e) => <button type="button" data-event={e}>{e}</button>)}
+  </div>
+  <p class="qpl-sm-msg" aria-live="polite">Press an event to fire it.</p>
+  <p class="qpl-score qpl-sm-cov"></p>
+  <table class="qpl-sm-table">
+    <thead><tr><th>From</th><th>Event</th><th>To</th><th>Covered</th></tr></thead>
+    <tbody>
+      {transitions.map((t) => (
+        <tr><td>{t.from}</td><td>{t.event}</td><td>{t.to}</td><td class="qpl-sm-hit">No</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <div class="qpl-actions"><button type="button" class="qpl-reset">Start over</button></div>
+  <script is:inline type="application/json" class="qpl-data" set:html={JSON.stringify({ start, transitions }).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.qpl-sm')) {
+    const { start, transitions } = JSON.parse(box.querySelector('.qpl-data')!.textContent || '{}');
+    let state: string = start;
+    const covered = new Set<number>();
+    const stateEl = box.querySelector<HTMLElement>('.qpl-sm-state')!;
+    const msg = box.querySelector<HTMLElement>('.qpl-sm-msg')!;
+    const cov = box.querySelector<HTMLElement>('.qpl-sm-cov')!;
+    const cells = [...box.querySelectorAll<HTMLElement>('.qpl-sm-hit')];
+    const render = () => {
+      stateEl.textContent = state;
+      cells.forEach((c, k) => { c.textContent = covered.has(k) ? 'Yes' : 'No'; c.parentElement!.classList.toggle('is-right', covered.has(k)); });
+      cov.textContent = `Valid transitions covered: ${covered.size} of ${transitions.length} (${Math.round((covered.size / transitions.length) * 100)}%)`;
+    };
+    box.querySelector('.qpl-sm-events')!.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-event]');
+      if (!btn) return;
+      const ev = btn.dataset.event;
+      const k = transitions.findIndex((t: any) => t.from === state && t.event === ev);
+      if (k < 0) { msg.textContent = `"${ev}" is not allowed in state ${state}. That is an invalid transition: a good negative test.`; return; }
+      msg.textContent = `${state} --${ev}--> ${transitions[k].to}`;
+      state = transitions[k].to;
+      covered.add(k);
+      render();
+    });
+    box.querySelector('.qpl-reset')!.addEventListener('click', () => { state = start; covered.clear(); msg.textContent = 'Press an event to fire it.'; render(); });
+    render();
+  }
+</script>

@@ -1,0 +1,261 @@
+---
+title: 4b. White-box, experience-based and collaborative approaches
+description: Statement and branch coverage with a live coverage lab, error guessing, exploratory and checklist-based testing, user stories, acceptance criteria and ATDD.
+sidebar:
+  label: '4b. White-box, experience and ATDD'
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import Sorter from '../../../components/Sorter.astro';
+import CoverageLab from '../../../components/CoverageLab.astro';
+import Flashcards from '../../../components/Flashcards.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Syllabus sections 4.3 to 4.5:** FL-4.3.1 to FL-4.5.3 · **Time:** about 90 minutes
+
+## 4.3 White-box test techniques
+
+### Statement testing (FL-4.3.1)
+
+The coverage items are the **executable statements**. Statement coverage is the number of statements your tests
+execute divided by the total number of executable statements. 100% statement coverage means every statement ran
+at least once. It does not mean every decision outcome was tested.
+
+### Branch testing (FL-4.3.2)
+
+A **branch** is a transfer of control between two points in the code: unconditional (straight-line code moving
+on) or conditional (the true or false outcome of an `if`, each case of a `switch`, staying in or leaving a loop).
+Branch coverage is the number of branches exercised divided by the total number of branches.
+
+The key relationship for the exam: **100% branch coverage guarantees 100% statement coverage, but not the other
+way round.** An `if` with no `else` shows why: one test that takes the true path runs every statement but never
+takes the false path.
+
+### Coverage lab
+
+Tick tests to run them against this shipping-fee function and watch both coverage figures. Find a test set that
+reaches 100% statement coverage but not 100% branch coverage, then the smallest set that reaches both.
+
+<CoverageLab
+  id="ch4b-cov"
+  title="Shipping fee: statement and branch coverage"
+  lo="FL-4.3.1, FL-4.3.2"
+  lines={[
+    { text: 'function shippingFee(total, isMember) {' },
+    { text: '  let fee = 8;', stmt: true },
+    { text: '  if (total >= 50) {', stmt: true },
+    { text: '    fee = 0;', stmt: true },
+    { text: '  }' },
+    { text: '  if (isMember) {', stmt: true },
+    { text: '    fee = fee / 2;', stmt: true },
+    { text: '  }' },
+    { text: '  return fee;', stmt: true },
+    { text: '}' },
+  ]}
+  branches={['Line 3 true', 'Line 3 false', 'Line 6 true', 'Line 6 false']}
+  tests={[
+    { name: 'T1: total 60, member', lines: [2, 3, 4, 6, 7, 9], branches: ['Line 3 true', 'Line 6 true'] },
+    { name: 'T2: total 20, not a member', lines: [2, 3, 6, 9], branches: ['Line 3 false', 'Line 6 false'] },
+    { name: 'T3: total 20, member', lines: [2, 3, 6, 7, 9], branches: ['Line 3 false', 'Line 6 true'] },
+    { name: 'T4: total 60, not a member', lines: [2, 3, 4, 6, 9], branches: ['Line 3 true', 'Line 6 false'] },
+  ]}
+/>
+
+<details>
+<summary>Show the answers</summary>
+
+- **T1 alone** runs all 6 executable statements (100% statement coverage) but takes only 2 of 4 branch outcomes
+  (50% branch coverage).
+- **T1 and T2** together reach 100% of both. So do T3 and T4.
+- This lab counts only the decision outcomes. Counting unconditional branches too would change the totals but not
+  the lesson.
+</details>
+
+### Why white-box testing matters (FL-4.3.3)
+
+Black-box testing only covers what the specification says. White-box testing covers what the code actually
+does, so it can find defects even when the specification is vague, outdated or incomplete, including code that no
+requirement asked for. Coverage measures give an objective view of how thoroughly the code has been exercised,
+and can point to where more tests are needed. Its weakness is the mirror image: if a requirement was never
+implemented, no amount of code coverage will reveal the omission. White-box ideas also apply in static testing,
+such as dry runs and reviews of code that is not ready to execute.
+
+## 4.4 Experience-based test approaches
+
+### Error guessing (FL-4.4.1)
+
+Error guessing predicts errors, defects and failures from what the tester knows: how the application has behaved
+before, the kinds of errors developers tend to make, and failures seen in similar systems. A methodical version
+is a **fault attack**: list likely errors, defects and failures, then design tests aimed at each. Typical targets
+include inputs (wrong or missing values, wrong formats), outputs, logic (missing cases, wrong operators),
+computation, interfaces (mismatched parameters) and data (wrong initialization or types).
+
+### Exploratory testing (FL-4.4.2)
+
+In exploratory testing, design, execution and evaluation happen at the same time, while the tester learns about
+the test object. It is useful when specifications are thin, time is short, or to complement more formal
+techniques. **Session-based** exploratory testing structures it: a fixed time box, a **test charter** with the
+objectives, and a debrief afterwards. Testers can use other techniques, such as EP, inside a session. Results
+depend on the tester's experience, domain knowledge and skill.
+
+### Checklist-based testing (FL-4.4.3)
+
+The tester designs, implements and runs tests to cover the conditions on a checklist. Checklists come from
+experience, from knowledge of what matters to users, or from an understanding of why and how software fails.
+Items should not be things that can be checked automatically, things better used as entry or exit criteria, or
+items so general they are useless. Checklists need regular updates, since developers learn to avoid the same
+mistakes and new defects appear. Without detailed test cases, checklists provide guidance and some consistency.
+
+## 4.5 Collaboration-based test approaches
+
+### Writing user stories together (FL-4.5.1)
+
+A user story captures a feature from the point of view of a user or purchaser. It has three critical parts, often
+called the **3 Cs**:
+
+- **Card:** the medium describing the story, often "As a [role], I want [goal], so that [benefit]"
+- **Conversation:** how the story will be used and what it means, usually spoken and recorded
+- **Confirmation:** the acceptance criteria
+
+Business representatives, developers and testers write stories together, for example in workshops and backlog
+refinement, so each brings their perspective. A good story is **INVEST**: Independent, Negotiable, Valuable,
+Estimable, Small and Testable. If stakeholders cannot say how to test it, the story is probably not clear enough.
+
+### Acceptance criteria (FL-4.5.2)
+
+Acceptance criteria are the conditions a story's implementation must meet to be accepted. They define scope,
+build consensus, describe positive and negative scenarios, serve as the basis for acceptance tests, and support
+planning and estimation. The two most common formats:
+
+- **Scenario-oriented:** Given/When/Then, as used in BDD
+- **Rule-oriented:** a bullet list of verification items, or a table mapping inputs to outputs
+
+<Sorter
+  id="ch4b-ac-format"
+  title="Scenario-oriented or rule-oriented?"
+  lo="FL-4.5.2"
+  categories={['Scenario-oriented', 'Rule-oriented']}
+  items={[
+    { text: "Given a cart with 2 items, when the shopper removes one, then the badge shows 1.", answer: 'Scenario-oriented' },
+    { text: "Passwords must be 8 to 64 characters. Passwords must include a digit. Passwords cannot match the email.", answer: 'Rule-oriented' },
+    { text: "A table listing order totals and the shipping fee for each.", answer: 'Rule-oriented' },
+    { text: "Given a locked account, when the user signs in with the right password, then an unlock message appears.", answer: 'Scenario-oriented' },
+  ]}
+/>
+
+### Acceptance test-driven development (FL-4.5.3)
+
+ATDD is test-first: acceptance tests are written before the story is implemented, by a team with customer,
+developer and tester perspectives.
+
+1. **Specification workshop:** the team analyzes, discusses and writes the story and its acceptance criteria,
+   fixing incompleteness, ambiguity and defects along the way.
+2. **Create test cases:** from the acceptance criteria, as examples of how the story should behave. Usually
+   positive tests first, then negative tests, then non-functional characteristics. Use test techniques such as
+   EP, BVA and decision tables where they help.
+3. **Express them clearly:** in natural language stakeholders understand, with the preconditions, inputs and
+   postconditions needed. Tests should cover all the story's characteristics and nothing beyond them.
+4. **Automate where possible:** in a format an automation framework can run, so the tests become executable
+   requirements and regression protection.
+
+<details>
+<summary>Exercise: write ATDD test cases for this story.</summary>
+
+**Story:** As a library member, I want to renew a borrowed book online, so that I can keep reading without a
+trip to the branch.
+
+**Acceptance criteria:** A book can be renewed up to 2 times. A book on hold for another member cannot be
+renewed. Overdue books cannot be renewed online.
+
+Sample answer, positive first:
+
+1. Given a member with a book renewed 0 times, not on hold, not overdue, when they renew, then the due date
+   moves forward and the renewal count is 1.
+2. Given a book renewed once, when the member renews, then the count is 2 (boundary).
+3. Given a book renewed twice, when the member renews, then renewal is refused with a clear message (boundary,
+   negative).
+4. Given a book with a hold by another member, when the member renews, then renewal is refused.
+5. Given an overdue book, when the member renews online, then renewal is refused and the member is told how to
+   resolve it.
+
+A good follow-up question for the workshop: what happens when a book is both on hold and overdue? Which message
+wins?
+</details>
+
+## Practice problems
+
+<details>
+<summary>1. A test suite reaches 100% statement coverage. Can you conclude it reaches 100% branch coverage?</summary>
+
+No. Statement coverage can be complete while some decision outcomes, such as the false side of an `if` without
+`else`, are never taken. The reverse does hold (FL-4.3.2).
+</details>
+
+<details>
+<summary>2. Specifications are missing and the release is in two days. Which experience-based approach fits best, and how would you keep it accountable?</summary>
+
+Session-based exploratory testing: time-boxed sessions, each with a charter that names the area and the goal,
+and a short debrief recording what was covered, what was found and what is left (FL-4.4.2).
+</details>
+
+<Flashcards
+  id="ch4b-terms"
+  cards={[
+    { term: 'Statement coverage', def: 'Executable statements exercised divided by total executable statements.' },
+    { term: 'Branch coverage', def: 'Branches exercised divided by total branches, including both outcomes of each decision.' },
+    { term: 'Fault attack', def: 'A methodical form of error guessing: list likely errors and failures, then design tests for each.' },
+    { term: 'Test charter', def: 'The objectives and scope of an exploratory test session.' },
+    { term: 'The 3 Cs', def: 'Card, Conversation and Confirmation: the parts of a user story.' },
+    { term: 'INVEST', def: 'Independent, Negotiable, Valuable, Estimable, Small, Testable: qualities of a good user story.' },
+    { term: 'ATDD', def: 'Acceptance test-driven development: acceptance tests written collaboratively before the code.' },
+  ]}
+/>
+
+<Quiz
+  id="ch4b-quiz"
+  title="Chapter 4b quiz"
+  questions={[
+    {
+      q: "Which statement is true?",
+      options: ['100% statement coverage guarantees 100% branch coverage', '100% branch coverage guarantees 100% statement coverage', 'Branch coverage ignores if statements', 'Statement coverage measures decision outcomes'],
+      answer: 1,
+      explain: "Covering every branch executes every statement along the way. The reverse does not hold.",
+      lo: 'FL-4.3.2',
+    },
+    {
+      q: "Code has 10 executable statements. Tests execute 8 of them. What is the statement coverage?",
+      options: ['8%', '20%', '80%', '100%'],
+      answer: 2,
+      explain: "8 divided by 10 is 80%.",
+      lo: 'FL-4.3.1',
+    },
+    {
+      q: "What is a key benefit of white-box testing?",
+      options: ['It detects missing requirements', 'It can find defects even when the specification is vague or out of date', 'It needs no technical knowledge', 'It replaces black-box testing'],
+      answer: 1,
+      explain: "It tests what the code does. Missing requirements are its blind spot, since there is no code to cover.",
+      lo: 'FL-4.3.3',
+    },
+    {
+      q: "A tester lists 'empty file', 'file with only a header row' and 'file in the wrong encoding' and designs a test for each. Which approach is this?",
+      options: ['Fault attack', 'Branch testing', 'Decision table testing', 'Statement testing'],
+      answer: 0,
+      explain: "Listing likely failures and attacking each one is a methodical form of error guessing.",
+      lo: 'FL-4.4.1',
+    },
+    {
+      q: "Which artifact guides a session in session-based exploratory testing?",
+      options: ['A test charter', 'A test execution schedule', 'A decision table', 'A traceability matrix'],
+      answer: 0,
+      explain: "The charter states the objectives for the time-boxed session.",
+      lo: 'FL-4.4.2',
+    },
+    {
+      q: "In ATDD, which tests are usually written first?",
+      options: ['Non-functional tests', 'Negative tests', 'Positive tests', 'Regression tests'],
+      answer: 2,
+      explain: "Positive tests confirm the expected behavior first; negative and non-functional tests follow.",
+      lo: 'FL-4.5.3',
+    },
+  ]}
+/>

@@ -1,0 +1,65 @@
+---
+title: 'Foundations: the full CTFL curriculum'
+description: A free, interactive walk through every chapter of the ISTQB Certified Tester Foundation Level v4.0.1 syllabus, with quizzes, practice problems and hands-on widgets.
+sidebar:
+  label: Overview
+  order: 0
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+This section covers all six chapters of the ISTQB Certified Tester Foundation Level (CTFL) syllabus, version
+4.0.1. Each page names the syllabus sections and learning objective (LO) codes it covers, so you can read the
+official syllabus alongside it. The explanations, examples and questions are written for this site; nothing is
+copied from the syllabus or the official sample exams.
+
+## How each chapter works
+
+<CardGrid>
+  <Card title="Short explanations" icon="open-book">
+    Plain-language notes on each learning objective, with the exam-relevant distinctions called out.
+  </Card>
+  <Card title="Hands-on widgets" icon="puzzle">
+    Sort examples into categories, order process steps, explore boundaries, walk a state machine, toggle tests to
+    watch coverage change, and score risks.
+  </Card>
+  <Card title="Practice problems" icon="pencil">
+    Worked problems with the answer hidden until you are ready.
+  </Card>
+  <Card title="Quizzes and flashcards" icon="approve-check">
+    A quiz at the end of every chapter, key-term flashcards, and a full 40-question practice exam. Answers stay in
+    your browser.
+  </Card>
+</CardGrid>
+
+## Knowledge levels
+
+Every LO has a K-level that tells you how deeply you need to know it:
+
+- **K1 (remember):** recall a term or fact.
+- **K2 (understand):** explain, compare, classify or give examples.
+- **K3 (apply):** use a technique on a given problem, such as deriving boundary values or a decision table.
+
+K3 objectives are concentrated in chapter 4 (test techniques) and parts of chapter 5 (estimation, prioritization),
+so those pages have the most hands-on work.
+
+## Chapters
+
+<LinkCard title="1. Fundamentals of testing" href="01-fundamentals/" description="What testing is, why it matters, the seven principles, the test process and roles. About 180 minutes in the syllabus." />
+<LinkCard title="2. Testing throughout the SDLC" href="02-lifecycle/" description="Testing in different lifecycles, shift left, test levels, test types and maintenance testing. About 130 minutes." />
+<LinkCard title="3. Static testing" href="03-static-testing/" description="Reviews, review roles and types, and success factors. About 80 minutes." />
+<LinkCard title="4a. Black-box techniques" href="04a-black-box/" description="Equivalence partitioning, boundary value analysis, decision tables and state transitions." />
+<LinkCard title="4b. White-box, experience and collaboration" href="04b-white-box-experience-collaboration/" description="Statement and branch coverage, error guessing, exploratory testing, user stories and ATDD. Chapter 4 is about 390 minutes in total." />
+<LinkCard title="5a. Test planning" href="05a-planning/" description="Test plans, entry and exit criteria, estimation, prioritization, the pyramid and the quadrants." />
+<LinkCard title="5b. Risk, monitoring and defects" href="05b-risk-monitoring-defects/" description="Risk analysis and control, metrics and reports, configuration management and defect reports. Chapter 5 is about 335 minutes in total." />
+<LinkCard title="6. Test tools" href="06-tools/" description="Tool types and the benefits and risks of automation. About 20 minutes." />
+<LinkCard title="Practice exam" href="practice-exam/" description="40 original multiple-choice questions spread across the chapters." />
+
+## About the exam
+
+The CTFL v4.0 exam has been 40 multiple-choice questions in 60 minutes, with 26 correct answers (65%) needed to
+pass, and extra time for candidates taking it in a second language. Exam rules, fees and delivery options are set
+by each exam provider and can change, so check the current details with your provider before you book.
+
+This is an independent learning resource. It is not an accredited training course and is not affiliated with or
+endorsed by ISTQB. ISTQB is a registered trademark of the International Software Testing Qualifications Board.

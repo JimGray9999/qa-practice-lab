@@ -1,0 +1,233 @@
+---
+title: 3. Static testing
+description: What static testing can examine, why it pays, how it differs from dynamic testing, and how reviews are run.
+sidebar:
+  label: '3. Static testing'
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import Sorter from '../../../components/Sorter.astro';
+import Sequencer from '../../../components/Sequencer.astro';
+import Checklist from '../../../components/Checklist.astro';
+import Flashcards from '../../../components/Flashcards.astro';
+
+**Syllabus chapter 3:** FL-3.1.1 to FL-3.2.5 · **Time:** about 60 minutes
+
+Static testing examines work products without running them, either by hand (reviews) or with tools (static
+analysis). Its objectives match dynamic testing: improve quality, find defects, and assess characteristics such as
+readability, completeness, correctness, testability and consistency.
+
+## 3.1 Static testing basics
+
+### What can be examined (FL-3.1.1)
+
+Almost any work product you can read and understand: requirement specifications, user stories and acceptance
+criteria, source code, test plans, test cases, product backlog items, test charters, project documentation,
+contracts and models. Static analysis needs a formal structure the tool understands, such as code, models or
+text with a known syntax. Work products that are hard for people to interpret, or that legally cannot be analyzed
+(for example, some third-party executable code), are not suitable.
+
+### Why it pays (FL-3.1.2)
+
+- It finds defects at the earliest possible moment, often before any code exists, when fixes are cheapest.
+- It finds defects dynamic testing cannot, such as unreachable code, design patterns that are not followed, or
+  defects in non-executable work products.
+- It builds shared understanding among stakeholders, which improves communication.
+- Reviews cost effort, but projects with reviews usually cost less overall because less rework is needed later.
+- Static analysis finds some code defects more efficiently than dynamic testing does.
+
+### Static versus dynamic testing (FL-3.1.3)
+
+Both aim to find defects and they complement each other, but they differ:
+
+- Static testing finds **defects directly**; dynamic testing causes **failures**, and the defects behind them are
+  found by analysis afterwards.
+- Static testing can reach code paths that are rarely executed or hard to trigger.
+- Static testing works on non-executable work products; dynamic testing needs something that runs.
+- Static testing can measure qualities that do not depend on execution (such as maintainability); dynamic
+  testing measures those that do (such as performance efficiency).
+
+<Sorter
+  id="ch3-static-dynamic"
+  title="Better found by static or dynamic testing?"
+  lo="FL-3.1.3"
+  categories={['Static testing', 'Dynamic testing']}
+  items={[
+    { text: "Two requirements contradict each other about refund limits.", answer: 'Static testing' },
+    { text: "The search page takes 9 seconds to respond under load.", answer: 'Dynamic testing', why: "Performance depends on execution." },
+    { text: "A variable is used before it is ever assigned a value.", answer: 'Static testing', why: "Static analysis tools flag this without running the code." },
+    { text: "A function's parameters are listed in a different order in the interface spec and the code.", answer: 'Static testing' },
+    { text: "The app crashes when memory runs low on older phones.", answer: 'Dynamic testing' },
+    { text: "Code is copied in four places, making it hard to maintain.", answer: 'Static testing' },
+    { text: "An acceptance criterion has no test case covering it.", answer: 'Static testing', why: "Reviewing the traceability finds gaps in test basis coverage." },
+  ]}
+/>
+
+## 3.2 Feedback and the review process
+
+### Early and frequent feedback (FL-3.2.1)
+
+When stakeholders see the work early and often, misunderstandings surface while they are cheap to fix, changing
+requirements are understood sooner, and the team can focus on features that deliver the most value. Without that
+feedback the product may miss what stakeholders wanted, leading to rework, missed deadlines, blame and even
+project failure.
+
+### Review activities (FL-3.2.2)
+
+The ISO/IEC 20246 standard describes a generic review process that you tailor. The more formal the review, the
+more of each activity's tasks you do. A large work product may be reviewed in several passes.
+
+<Sequencer
+  id="ch3-review-steps"
+  title="Order the review activities"
+  lo="FL-3.2.2"
+  steps={['Planning: scope, purpose, focus areas, exit criteria, effort and timing', 'Review initiation: everyone has the material, knows their role and is ready', 'Individual review: each reviewer studies the work product and logs anomalies, questions and recommendations', 'Communication and analysis: discuss each anomaly, decide status, owner and actions, and judge the quality level', 'Fixing and reporting: raise defect reports, fix, check exit criteria and report results']}
+/>
+
+Note that an anomaly found in a review is not automatically a defect. That is why the communication and analysis
+activity exists.
+
+### Review roles (FL-3.2.3)
+
+<Sorter
+  id="ch3-roles"
+  title="Who does this in a review?"
+  lo="FL-3.2.3"
+  categories={['Manager', 'Author', 'Moderator (facilitator)', 'Scribe (recorder)', 'Reviewer', 'Review leader']}
+  items={[
+    { text: "Decides what is reviewed and provides people and time.", answer: 'Manager' },
+    { text: "Created the work product and fixes it afterwards.", answer: 'Author' },
+    { text: "Runs the review meeting, keeps it on track and makes it a safe place to speak.", answer: 'Moderator (facilitator)' },
+    { text: "Collects the anomalies and records decisions and new findings from the meeting.", answer: 'Scribe (recorder)' },
+    { text: "Examines the work product, possibly as a subject expert or a user representative.", answer: 'Reviewer' },
+    { text: "Takes overall responsibility, decides who takes part and organizes when and where.", answer: 'Review leader' },
+  ]}
+/>
+
+One person can hold several roles, and the duties of each role can change with the review type.
+
+### Review types (FL-3.2.4)
+
+| Type | Formality | Main purpose | Notes |
+| --- | --- | --- | --- |
+| Informal review | Lowest | Find anomalies quickly | No defined process, no formal output required |
+| Walkthrough | Low to medium | Education, consensus, idea generation, motivating authors, finding anomalies | Led by the author; individual preparation optional |
+| Technical review | Medium | Technical decisions, plus finding anomalies and evaluating quality | Run by technically qualified reviewers, led by a moderator |
+| Inspection | Highest | Find as many anomalies as possible, evaluate quality, build confidence, prevent future defects through process improvement | Follows the full generic process; metrics are collected; the author cannot be the review leader or scribe |
+
+### What makes reviews succeed (FL-3.2.5)
+
+- Clear objectives and measurable exit criteria. Evaluating the participants must never be an objective.
+- The review type suits the objectives, the work product and the participants.
+- Reviews cover small chunks, so reviewers stay focused.
+- Stakeholders and authors get feedback, so they can improve the product and their own work.
+- Participants have enough time to prepare.
+- Management supports the review process.
+- Reviews are part of the organization's culture, promoting learning and process improvement.
+- Participants are trained for their roles.
+- Meetings are well facilitated.
+
+## Try it: review a user story
+
+Read the story below as a reviewer and note every problem you can find. Then open the list and tick the ones you caught.
+
+> **Story:** As a shopper, I want to save items for later so I can buy them later.
+>
+> **Acceptance criteria:** Saved items appear in the Saved list. Items can be saved quickly. Guests can save items.
+> Only signed-in users have a Saved list. The list holds a reasonable number of items.
+
+<details>
+<summary>Show the problems (try first)</summary>
+
+<Checklist
+  id="ch3-story-review"
+  title="Problems to find"
+  items={[
+    'An untestable criterion: what does "quickly" mean?',
+    'A contradiction: guests can save items, but only signed-in users have a Saved list',
+    'A vague limit: what is a "reasonable" number of items?',
+    'A gap: what happens to saved items when the price or stock changes?',
+    'A gap: can a saved item be moved back to the cart or removed?',
+    'A weak benefit statement: "so I can buy them later" repeats the want',
+  ]}
+/>
+
+</details>
+
+## Practice problems
+
+<details>
+<summary>1. A team wants to "find out which developer writes the worst code" through inspections. What is wrong?</summary>
+
+Evaluating participants must never be a review objective. It kills the openness reviews need, so people hide
+problems instead of surfacing them (FL-3.2.5).
+</details>
+
+<details>
+<summary>2. The author wants to walk colleagues through a new design to explain it and gather ideas. Which review type fits?</summary>
+
+A walkthrough. It is author-led, and its objectives include educating reviewers, building consensus and
+generating ideas (FL-3.2.4).
+</details>
+
+<details>
+<summary>3. A regulator requires evidence that a safety requirements document was reviewed rigorously, with metrics. Which type?</summary>
+
+An inspection: the most formal type, following the full process, with metrics collected and documented results
+(FL-3.2.4).
+</details>
+
+<Flashcards
+  id="ch3-terms"
+  cards={[
+    { term: 'Static testing', def: 'Testing a work product without executing it, by review or static analysis.' },
+    { term: 'Static analysis', def: 'Tool-supported static testing, for example a linter or a complexity checker.' },
+    { term: 'Anomaly', def: 'Anything that differs from expectations. In a review it may or may not turn out to be a defect.' },
+    { term: 'Walkthrough', def: 'An author-led review, often used to educate, gather ideas and reach consensus.' },
+    { term: 'Technical review', def: 'A review by technical experts, led by a moderator, to reach technical decisions and find anomalies.' },
+    { term: 'Inspection', def: 'The most formal review type, with a full process and collected metrics.' },
+    { term: 'Review leader', def: 'The person with overall responsibility for a review, who decides who takes part.' },
+  ]}
+/>
+
+<Quiz
+  id="ch3-quiz"
+  title="Chapter 3 quiz"
+  questions={[
+    {
+      q: "Which work product is least suitable for static analysis by a tool?",
+      options: ['Source code', 'A UML model', 'A handwritten whiteboard sketch photographed on a phone', 'A JSON configuration file'],
+      answer: 2,
+      explain: "Static analysis needs a formal structure the tool can parse. A photo of a sketch has none.",
+      lo: 'FL-3.1.1',
+    },
+    {
+      q: "Which statement about static and dynamic testing is correct?",
+      options: ['Static testing finds failures, dynamic testing finds defects', 'Static testing finds defects directly, dynamic testing causes failures', 'Both can only be applied to executable code', 'Dynamic testing is better at finding requirement defects'],
+      answer: 1,
+      explain: "Static testing points straight at the defect; dynamic testing shows a failure that must be analyzed.",
+      lo: 'FL-3.1.3',
+    },
+    {
+      q: "In which review activity do participants decide each anomaly's status, owner and required actions?",
+      options: ['Planning', 'Individual review', 'Communication and analysis', 'Fixing and reporting'],
+      answer: 2,
+      explain: "Anomalies are discussed and decided on during communication and analysis, often in a meeting.",
+      lo: 'FL-3.2.2',
+    },
+    {
+      q: "Who ensures the review meeting runs effectively and that everyone can speak freely?",
+      options: ['Manager', 'Moderator', 'Scribe', 'Author'],
+      answer: 1,
+      explain: "The moderator (facilitator) runs the meeting, mediates and keeps it a safe environment.",
+      lo: 'FL-3.2.3',
+    },
+    {
+      q: "Which is a success factor for reviews?",
+      options: ['Reviewing the whole document in one long session', 'Using review results to rate employees', 'Giving participants enough time to prepare', 'Skipping exit criteria to save time'],
+      answer: 2,
+      explain: "Adequate preparation time is a listed factor. Small chunks and clear exit criteria are too.",
+      lo: 'FL-3.2.5',
+    },
+  ]}
+/>

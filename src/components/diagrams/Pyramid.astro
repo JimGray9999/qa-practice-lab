@@ -1,0 +1,19 @@
+---
+/** A three-layer test pyramid with notes on the right. */
+---
+<figure class="qpl-fig">
+  <svg viewBox="0 0 720 260" role="img" aria-label="Test pyramid: many small fast component tests at the bottom, fewer integration and API tests in the middle, few end-to-end UI tests at the top.">
+    <polygon points="260,10 330,90 190,90" class="qpl-fig-box qpl-fig-hot" />
+    <polygon points="190,95 330,95 400,170 120,170" class="qpl-fig-box qpl-fig-warm" />
+    <polygon points="120,175 400,175 480,250 40,250" class="qpl-fig-box qpl-fig-cool" />
+    <text x="260" y="72" text-anchor="middle" class="qpl-fig-title">E2E / UI</text>
+    <text x="260" y="140" text-anchor="middle" class="qpl-fig-title">Integration / API</text>
+    <text x="260" y="220" text-anchor="middle" class="qpl-fig-title">Component (unit)</text>
+    <text x="500" y="55" class="qpl-fig-small">Few tests: slow, brittle, costly,</text>
+    <text x="500" y="72" class="qpl-fig-small">but closest to the user</text>
+    <text x="500" y="135" class="qpl-fig-small">Some tests: check how parts talk</text>
+    <text x="500" y="210" class="qpl-fig-small">Many tests: fast, cheap,</text>
+    <text x="500" y="227" class="qpl-fig-small">pinpoint where a defect is</text>
+  </svg>
+  <figcaption>Lower layers isolate small pieces; higher layers cover more of the system per test (FL-5.1.6). Layer names vary by team.</figcaption>
+</figure>

@@ -1,0 +1,23 @@
+---
+/** Root cause -> error -> defect -> failure, as a left-to-right chain. */
+const steps = [
+  ['Root cause', 'Why the mistake happened', 'e.g. rushed handover, unclear rule'],
+  ['Error', 'A human mistake', 'e.g. dev misreads the discount rule'],
+  ['Defect', 'The flaw it leaves behind', 'e.g. wrong comparison in the code'],
+  ['Failure', 'What users can observe', 'e.g. checkout charges full price'],
+];
+---
+<figure class="qpl-fig">
+  <svg viewBox="0 0 760 150" role="img" aria-label="Root cause leads to an error, which introduces a defect, which can cause a failure when executed.">
+    {steps.map(([t, s, e], k) => (
+      <g transform={`translate(${k * 190 + 5}, 10)`}>
+        <rect width="160" height="120" rx="10" class="qpl-fig-box" />
+        <text x="80" y="32" text-anchor="middle" class="qpl-fig-title">{t}</text>
+        <text x="80" y="62" text-anchor="middle" class="qpl-fig-text">{s}</text>
+        <text x="80" y="92" text-anchor="middle" class="qpl-fig-small">{e}</text>
+        {k < 3 && <path d="M163 60 L185 60 M177 52 L185 60 L177 68" class="qpl-fig-arrow" />}
+      </g>
+    ))}
+  </svg>
+  <figcaption>A failure only appears when the defective code runs under the right conditions (FL-1.2.3).</figcaption>
+</figure>

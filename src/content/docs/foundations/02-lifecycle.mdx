@@ -1,0 +1,253 @@
+---
+title: 2. Testing throughout the lifecycle
+description: How the development model changes testing, test-first and DevOps, shift left, retrospectives, test levels and types, and maintenance testing.
+sidebar:
+  label: '2. Testing throughout the lifecycle'
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import Sorter from '../../../components/Sorter.astro';
+import Flashcards from '../../../components/Flashcards.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Syllabus chapter 2:** FL-2.1.1 to FL-2.3.1 · **Time:** about 75 minutes
+
+## 2.1 Testing in the software development lifecycle
+
+### The lifecycle changes the testing (FL-2.1.1)
+
+A software development lifecycle (SDLC) model shapes when testing happens, what testware looks like and who does
+what.
+
+- **Sequential models** (waterfall, V-model) finish each phase before the next. Testers join early for
+  requirements reviews and test analysis and design, but dynamic testing waits until code exists, often late.
+- **Iterative and incremental models** deliver working increments. Each iteration may include static and dynamic
+  testing at several levels, and the growing product needs frequent regression testing.
+- **Agile development** assumes change can happen at any time. Teams favor lightweight documentation, heavy test
+  automation for regression, and experience-based techniques that need little up-front design.
+
+### Good practices in any lifecycle (FL-2.1.2)
+
+- Every development activity has a matching test activity, so everything gets quality control.
+- Each test level has its own specific objectives, which keeps testing broad without needless repetition.
+- Test analysis and design for a level start during the matching development phase (early testing).
+- Testers review drafts of work products as soon as they exist, to support shift left.
+
+### Test-first development (FL-2.1.3)
+
+| Approach | Tests are written from | Typical form |
+| --- | --- | --- |
+| Test-driven development (TDD) | Code-level intent | Developers write a failing unit test, write code to pass it, then refactor |
+| Acceptance test-driven development (ATDD) | Acceptance criteria agreed in system design | Acceptance tests written before the feature is built (more in chapter 4) |
+| Behavior-driven development (BDD) | Desired behavior in business language | Given/When/Then scenarios that can be automated |
+
+All three put tests first so they guide the design, and all three can be kept as automated regression tests.
+
+### DevOps and testing (FL-2.1.4)
+
+DevOps brings development (including testing) and operations together, with a shared culture, automation,
+continuous integration (CI) and continuous delivery (CD).
+
+**Benefits for testing:** fast feedback on quality, CI that pushes developers to submit tested code with
+component tests and static analysis (a shift left), automated pipelines that give stable test environments,
+better visibility of non-functional qualities such as performance, less repetitive manual testing, and lower
+regression risk thanks to the scale of automated regression tests.
+
+**Risks and challenges:** the delivery pipeline has to be designed and set up, CI/CD tools need maintenance, and
+automation needs extra resources and can be hard to set up and keep running. Manual testing, especially from the
+user's point of view, is still needed.
+
+### Shift left (FL-2.1.5)
+
+Shift left means doing testing earlier. Typical practices:
+
+- Review the specification from a tester's point of view, hunting for ambiguity, gaps and contradictions
+- Write test cases before the code, and run the code in a harness as it is written
+- Use CI, ideally continuous delivery, with fast feedback and automated component tests
+- Run static analysis before dynamic testing, or as part of an automated process
+- Start non-functional testing at the component level where possible
+
+Shift left may cost more effort early on, but should save effort and cost later. Stakeholders need to buy in.
+
+### Retrospectives (FL-2.1.6)
+
+At the end of an iteration, a release or a project, the team discusses what went well, what did not, and what to
+improve and how. Results should be recorded, often in the test completion report. For testing, retrospectives can
+raise test effectiveness and efficiency, improve testware, build team learning, improve the test basis and
+strengthen cooperation between development and testing.
+
+## 2.2 Test levels and test types
+
+### The five test levels (FL-2.2.1)
+
+A test level is a group of test activities organized and managed together. The syllabus describes five:
+
+| Level | Focus | Typical owner |
+| --- | --- | --- |
+| Component testing (unit) | One component in isolation, often with drivers and stubs | Developers |
+| Component integration testing | Interfaces and interactions between components; depends on the integration strategy (top-down, bottom-up, big-bang) | Developers or testers |
+| System testing | Overall behavior of the whole system, functional and non-functional, often end to end | Independent testers |
+| System integration testing | Interfaces with other systems and external services | Testers, in an environment close to production |
+| Acceptance testing | Readiness for deployment and fit with user needs: user acceptance (UAT), operational (OAT), contractual, regulatory, alpha and beta | Intended users or customers |
+
+Levels are told apart by their test object, test objectives, test basis, the defects and failures they target, and
+their approach and responsibilities.
+
+<Sorter
+  id="ch2-levels"
+  title="Which test level?"
+  lo="FL-2.2.1"
+  categories={['Component', 'Component integration', 'System', 'System integration', 'Acceptance']}
+  items={[
+    { text: "A developer checks that a currency-rounding function handles half-cents correctly, with the database mocked out.", answer: 'Component' },
+    { text: "Testers confirm the shop sends orders to the third-party shipping provider's API and handles its timeouts.", answer: 'System integration' },
+    { text: "Warehouse staff try the new picking screen on real scanners before go-live and sign off.", answer: 'Acceptance', why: "Users judging fitness for use is user acceptance testing." },
+    { text: "The team checks that the cart service passes the right data to the pricing service it calls.", answer: 'Component integration', why: "Both are components of the same system, so this is component integration." },
+    { text: "Independent testers run end-to-end scenarios on the complete app, including a load test of checkout.", answer: 'System' },
+    { text: "Operations staff rehearse backup, restore and failover before launch.", answer: 'Acceptance', why: "This is operational acceptance testing (OAT)." },
+  ]}
+/>
+
+### Test types (FL-2.2.2)
+
+A test type is a group of activities aimed at specific quality characteristics. Any type can be run at any level.
+
+- **Functional testing** checks what the system does: functional completeness, correctness and appropriateness.
+- **Non-functional testing** checks how well it does it. ISO/IEC 25010 lists characteristics such as performance
+  efficiency, compatibility, usability (interaction capability), reliability, security, maintainability,
+  portability (flexibility) and safety. Start it early where you can; some of it needs a production-like
+  environment.
+- **Black-box testing** derives tests from a specification outside the test object. Its main aim is checking the
+  behavior against that specification.
+- **White-box testing** derives tests from the internal structure (code, architecture, data flows). Its aim is to
+  cover that structure well enough.
+
+### Confirmation and regression testing (FL-2.2.3)
+
+- **Confirmation testing** checks that a defect was fixed: rerun the tests that failed, or add new tests if the
+  fix needed them.
+- **Regression testing** checks that a change (a fix or anything else) did not break something else. Use impact
+  analysis to pick the scope. Regression suites run often and change little, which makes them strong candidates
+  for automation, ideally in a CI pipeline.
+
+<Sorter
+  id="ch2-types"
+  title="Which test type, or confirmation versus regression?"
+  lo="FL-2.2.2, FL-2.2.3"
+  categories={['Functional', 'Non-functional', 'White-box', 'Confirmation', 'Regression']}
+  items={[
+    { text: "Check that the search page responds within 2 seconds for 500 concurrent users.", answer: 'Non-functional' },
+    { text: "Rerun the test that failed for defect 482 after the developer's fix.", answer: 'Confirmation' },
+    { text: "After the fix for defect 482, rerun the checkout suite to make sure nothing nearby broke.", answer: 'Regression' },
+    { text: "Design tests so every decision outcome in the discount module is exercised.", answer: 'White-box' },
+    { text: "Verify that a customer can change their delivery address before shipping.", answer: 'Functional' },
+    { text: "Check that screen reader users can complete sign-up.", answer: 'Non-functional', why: "Accessibility is part of usability (interaction capability)." },
+  ]}
+/>
+
+## 2.3 Maintenance testing (FL-2.3.1)
+
+Once software is in production it keeps changing, and each change needs testing. Maintenance testing checks the
+change itself and, through regression testing, the parts that did not change. Its scope depends on the risk of
+the change, the size of the existing system and the size of the change.
+
+Typical triggers:
+
+- **Modifications:** planned enhancements, corrective changes and hot fixes
+- **Upgrades or migrations of the operational environment:** for example, moving to a new platform or database
+  version, which may need tests of the new environment and of data conversion
+- **Retirement:** when an application is shut down, testing may cover data archiving and the ability to restore
+  or retrieve archived data later
+
+<Aside type="tip">
+  Exam scenarios often describe a change and ask what kind of testing applies. A defect fix suggests confirmation
+  plus regression. A platform move or a data conversion suggests maintenance testing of the migration.
+</Aside>
+
+## Practice problems
+
+<details>
+<summary>1. A team moves from a yearly waterfall release to two-week sprints. Name two ways its testing should change.</summary>
+
+It needs much more regression testing, so automation becomes essential. It should also lean on lighter
+documentation and experience-based techniques, and testers should take part in every sprint's planning and
+refinement rather than waiting for a test phase (FL-2.1.1).
+</details>
+
+<details>
+<summary>2. A bank replaces its on-premises database with a cloud database. Nothing in the app's features changes. What testing is needed?</summary>
+
+Maintenance testing triggered by a migration of the operational environment: tests of the data conversion, of the
+app in the new environment, and regression tests of existing behavior, plus non-functional checks such as
+performance and security in the new setup (FL-2.3.1, FL-2.2.2).
+</details>
+
+<details>
+<summary>3. Is a performance test of a single sorting component a valid idea, or must performance testing wait for the system level?</summary>
+
+It is valid. Test types are independent of test levels, and shift left encourages non-functional testing at the
+component level where it makes sense (FL-2.2.2, FL-2.1.5).
+</details>
+
+<Flashcards
+  id="ch2-terms"
+  cards={[
+    { term: 'Shift left', def: 'Moving testing activities earlier in the lifecycle.' },
+    { term: 'Test level', def: 'A group of test activities organized and managed together, tied to a stage of development, such as system testing.' },
+    { term: 'Test type', def: 'A group of test activities targeting specific quality characteristics, such as security testing.' },
+    { term: 'Confirmation testing', def: 'Testing that checks a defect has been fixed.' },
+    { term: 'Regression testing', def: 'Testing that checks a change has not caused problems elsewhere.' },
+    { term: 'Maintenance testing', def: 'Testing changes to a system already in operation, including migrations and retirement.' },
+    { term: 'Driver and stub', def: 'Stand-ins for missing components: a driver calls the component under test; a stub replaces something it calls.' },
+    { term: 'Retrospective', def: 'A team meeting to review what went well, what did not and what to improve.' },
+  ]}
+/>
+
+<Quiz
+  id="ch2-quiz"
+  title="Chapter 2 quiz"
+  questions={[
+    {
+      q: "Which is a good testing practice in every development lifecycle?",
+      options: ['Dynamic testing starts only after all code is complete', 'Each test level has its own specific objectives', 'Testers review work products only when they are final', 'All test levels share the same objectives'],
+      answer: 1,
+      explain: "Specific objectives per level keep testing thorough without needless overlap. Reviews should start on drafts.",
+      lo: 'FL-2.1.2',
+    },
+    {
+      q: "In which approach do developers write a failing unit test before writing the code that makes it pass?",
+      options: ['ATDD', 'BDD', 'TDD', 'Exploratory testing'],
+      answer: 2,
+      explain: "Test-driven development works at the code level in short test, code, refactor cycles.",
+      lo: 'FL-2.1.3',
+    },
+    {
+      q: "Which is a risk of DevOps for testing?",
+      options: ['Faster feedback on code quality', 'The delivery pipeline must be defined and set up', 'Less repetitive manual testing', 'Better visibility of non-functional characteristics'],
+      answer: 1,
+      explain: "The other options are benefits. Building and maintaining the pipeline is a real cost.",
+      lo: 'FL-2.1.4',
+    },
+    {
+      q: "Testing the exchange of data between an online shop and an external payment gateway is an example of:",
+      options: ['Component integration testing', 'System integration testing', 'Component testing', 'Acceptance testing'],
+      answer: 1,
+      explain: "The gateway is an external system, so its interface is tested at the system integration level.",
+      lo: 'FL-2.2.1',
+    },
+    {
+      q: "Which statement about test types is true?",
+      options: ['Non-functional tests can only run at the system level', 'White-box testing is only possible at the component level', 'Any test type can be performed at any test level', 'Functional tests are always black-box'],
+      answer: 2,
+      explain: "Test types and levels are independent. White-box testing, for example, can target the architecture at the system level.",
+      lo: 'FL-2.2.2',
+    },
+    {
+      q: "Which event is a trigger for maintenance testing?",
+      options: ['Writing the first user story', 'Archiving data before an application is retired', 'Holding a sprint retrospective', 'Estimating test effort'],
+      answer: 1,
+      explain: "Retirement, with its data archiving and restore needs, is one of the triggers.",
+      lo: 'FL-2.3.1',
+    },
+  ]}
+/>

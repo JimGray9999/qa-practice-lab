@@ -1,0 +1,352 @@
+---
+title: 1. Fundamentals of testing
+description: What testing is for, why it matters, the seven principles, the test process, testware, roles and the skills a tester brings.
+sidebar:
+  label: '1. Fundamentals of testing'
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import Sorter from '../../../components/Sorter.astro';
+import Sequencer from '../../../components/Sequencer.astro';
+import Flashcards from '../../../components/Flashcards.astro';
+import DefectChain from '../../../components/diagrams/DefectChain.astro';
+import TestProcess from '../../../components/diagrams/TestProcess.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Syllabus chapter 1:** FL-1.1.1 to FL-1.5.3 · **Time:** about 90 minutes
+
+This chapter is the vocabulary for everything that follows. Most exam questions here are K1 (recall) or K2
+(explain), so aim to understand each idea well enough to spot it in a short scenario.
+
+## 1.1 What is testing?
+
+Testing is a set of activities for finding defects and judging the quality of software and the work products
+around it. It is much more than running the program: reading a requirement critically, planning, designing test
+cases and reporting results are all testing too. Testing can be **dynamic** (the software is executed) or
+**static** (work products are examined without executing anything, as in reviews and static analysis).
+
+Testing also covers both **verification** (did we build it the way the specification says?) and **validation**
+(does it meet the real needs of users in their real setting?).
+
+### Typical test objectives (FL-1.1.1)
+
+The objectives depend on the context, but the usual ones are:
+
+- Evaluate work products such as requirements, user stories, designs and code
+- Trigger failures and find defects
+- Get the coverage you need of the test object
+- Reduce the risk of poor quality reaching users
+- Check that specified requirements have been met
+- Check that the test object meets contractual, legal and regulatory requirements
+- Give stakeholders information so they can make informed decisions
+- Build confidence in the quality of the test object
+- Validate that the test object is complete and works as users and other stakeholders expect
+
+### Testing versus debugging (FL-1.1.2)
+
+These are separate activities, often done by different people.
+
+| | Testing | Debugging |
+| --- | --- | --- |
+| Goal | Show that failures happen, or find defects directly (static testing) | Find the cause of a failure, fix it and check the fix |
+| Typical owner | Anyone in a testing role | Usually the developer |
+| Output | Failures, defects, information about quality | Changed code |
+
+When dynamic testing triggers a failure, debugging follows: reproduce the failure, **diagnose** (find the root
+cause) and **fix** it. Then a tester runs **confirmation testing** to check the fix, and often **regression
+testing** to check nothing else broke. Static testing finds a defect directly, so debugging is just removing it.
+
+## 1.2 Why is testing necessary?
+
+Testing is a cost-effective way to catch defects before users do. It gives the team a direct, measurable view
+of quality at every stage, and testers act as a voice for users who are not in the room. Testing may also be
+required by contract, law or regulation (FL-1.2.1).
+
+### Testing and quality assurance (FL-1.2.2)
+
+People often say "QA" when they mean testing, but the syllabus separates them:
+
+- **Testing** is a form of **quality control (QC)**: product-oriented and corrective. It looks at what was built.
+- **Quality assurance (QA)** is process-oriented and preventive. It improves how things are built, on the idea
+  that a good process produces a good product. QA applies to development and testing processes alike, and
+  everyone on a project shares responsibility for it.
+
+Test results feed both: QC uses them to fix defects, QA uses them as feedback on how well the processes work.
+
+### Errors, defects, failures and root causes (FL-1.2.3)
+
+<DefectChain />
+
+- A person makes an **error** (a mistake), for example because of time pressure, unfamiliar technology or a
+  misunderstanding.
+- The error leaves a **defect** (a fault or bug) in a work product: a requirement, a test script, the code.
+- If defective code runs, it may cause a **failure**: the system does something it should not, or fails to do
+  something it should. Some defects never cause a failure because their code never runs, or only runs under rare
+  conditions.
+- The **root cause** is the underlying reason the error happened. Fixing root causes, such as unclear review
+  practices or missing domain knowledge, prevents a whole class of future defects.
+
+Failures can also come from the environment rather than from a defect, for example radiation or electromagnetic
+fields disturbing hardware.
+
+<Sorter
+  id="ch1-chain"
+  title="Error, defect, failure or root cause?"
+  lo="FL-1.2.3"
+  prompt="A tax app shows the wrong refund for married couples. Classify each finding from the investigation."
+  categories={['Root cause', 'Error', 'Defect', 'Failure']}
+  items={[
+    { text: "The refund shown to a married couple is $310 too low.", answer: 'Failure', why: "This is what a user can see when the software runs." },
+    { text: "The code uses the single-filer threshold in the married branch.", answer: 'Defect', why: "It is a flaw in a work product (the code)." },
+    { text: "The developer copied the single-filer block and forgot to change one constant.", answer: 'Error', why: "This is the human mistake that introduced the defect." },
+    { text: "The team had no shared constants file, so tax thresholds were typed by hand in many places.", answer: 'Root cause', why: "This is why the mistake was likely. Fixing it prevents similar defects." },
+    { text: "The requirement document lists two different thresholds for the same filing status.", answer: 'Defect', why: "Defects can live in requirements too, not only in code." },
+  ]}
+/>
+
+## 1.3 The seven testing principles (FL-1.3.1)
+
+These guidelines have held up across decades of projects. Learn each one with an example you could explain to a
+colleague.
+
+| Principle | What it means in practice |
+| --- | --- |
+| 1. Testing shows the presence, not the absence, of defects | Passing tests lower the chance that defects remain. They never prove there are none. |
+| 2. Exhaustive testing is impossible | Except in trivial cases you cannot try every input and path. Use techniques, prioritization and risk to choose. |
+| 3. Early testing saves time and money | A defect removed from a requirement never reaches the code. Start static and dynamic testing as early as you can. |
+| 4. Defects cluster together | A few components usually hold most of the defects (a Pareto pattern). Use observed clusters to steer risk-based testing. |
+| 5. Tests wear out | Running the same tests over and over finds fewer and fewer new defects. Refresh tests and data, and add new ones. Regression tests that still protect you are the exception. |
+| 6. Testing is context dependent | A medical device, a game and a bank's back office need very different testing. There is no single right approach. |
+| 7. Absence-of-defects fallacy | Software can pass every test and still be the wrong product. Validation matters as much as verification. |
+
+<Sorter
+  id="ch1-principles"
+  title="Which principle is this?"
+  lo="FL-1.3.1"
+  categories={['Presence of defects', 'Exhaustive testing is impossible', 'Early testing', 'Defects cluster', 'Tests wear out', 'Context dependent', 'Absence-of-defects fallacy']}
+  items={[
+    { text: "A regression suite has run unchanged for two years and has not found a new defect in months.", answer: 'Tests wear out' },
+    { text: "The app passed every test, but users abandon it because the workflow does not match how they work.", answer: 'Absence-of-defects fallacy' },
+    { text: "Past releases show 70% of production incidents came from the payment module.", answer: 'Defects cluster' },
+    { text: "A form with ten fields, each accepting 100 values, has more combinations than the team could ever run.", answer: 'Exhaustive testing is impossible' },
+    { text: "A tester reads the user story during refinement and spots two contradictory rules before any code exists.", answer: 'Early testing' },
+    { text: "The manager asks for a report saying the release is defect-free because all tests passed.", answer: 'Presence of defects' },
+    { text: "The startup tests its marketing site lightly but tests its pacemaker firmware with formal techniques.", answer: 'Context dependent' },
+  ]}
+/>
+
+## 1.4 Test activities, testware and test roles
+
+### The test process (FL-1.4.1)
+
+<TestProcess />
+
+There is no one true process, but most testing contains these groups of activities:
+
+- **Test planning:** set the objectives, then choose an approach that meets them within the constraints.
+- **Test monitoring and control:** keep checking progress against the plan (monitoring) and take action when it
+  drifts (control). This runs the whole time.
+- **Test analysis:** study the test basis (requirements, stories, designs) to find testable features and define
+  and prioritize **test conditions**. Analysis answers "what to test?" and often finds defects in the test basis.
+- **Test design:** turn test conditions into **test cases**, identify **coverage items**, and work out the test
+  data and environment you need. Design answers "how to test?"
+- **Test implementation:** build or acquire what execution needs: test procedures, automated scripts, test
+  suites, test data, the environment, and a **test execution schedule**.
+- **Test execution:** run the tests, compare actual with expected results, log what happened, analyze anomalies
+  and report defects.
+- **Test completion:** at a milestone (a release, the end of an iteration), wrap up: raise change requests or
+  backlog items for open defects, archive useful testware, shut down environments, capture lessons learned and
+  write a **test completion report**.
+
+<Sequencer
+  id="ch1-process"
+  title="Put the core activities in order"
+  lo="FL-1.4.1"
+  steps={['Test planning', 'Test analysis', 'Test design', 'Test implementation', 'Test execution', 'Test completion']}
+/>
+
+<Aside>
+  Monitoring and control is not in the ordering exercise because it runs alongside all the others. In iterative
+  work the whole sequence repeats every iteration, and activities overlap.
+</Aside>
+
+### Context shapes the process (FL-1.4.2)
+
+How you test depends on stakeholders and their needs, team skills and availability, the business domain and how
+critical it is, technical factors (architecture, technology), project constraints (scope, time, budget), the
+organization's culture and policies, the development lifecycle, and the tools you have. Context drives the test
+strategy, the techniques, the level of automation and coverage, how much documentation you produce and how you
+report.
+
+### Testware (FL-1.4.3)
+
+Testware is everything the test activities produce. Keep it under configuration management (chapter 5).
+
+<Sorter
+  id="ch1-testware"
+  title="Which activity produces this testware?"
+  lo="FL-1.4.3"
+  categories={['Planning', 'Monitoring and control', 'Analysis', 'Design', 'Implementation', 'Execution', 'Completion']}
+  items={[
+    { text: "Risk register and entry and exit criteria", answer: 'Planning' },
+    { text: "Prioritized test conditions, such as acceptance criteria to cover", answer: 'Analysis' },
+    { text: "Test cases, test charters and coverage items", answer: 'Design' },
+    { text: "Automated test scripts, test suites and a test execution schedule", answer: 'Implementation' },
+    { text: "Stubs, drivers and a service virtualization setup", answer: 'Implementation', why: "These are elements of the test environment, built so tests can run." },
+    { text: "Test logs and defect reports", answer: 'Execution' },
+    { text: "Test progress reports and control directives", answer: 'Monitoring and control' },
+    { text: "Lessons learned, change requests and the final report", answer: 'Completion' },
+  ]}
+/>
+
+### Traceability (FL-1.4.4)
+
+Traceability links each element of the test basis to the testware built from it, and on to results and defects.
+With it you can measure coverage (for example, "every acceptance criterion has at least one passing test"), work
+out the impact of a change, support audits, and write reports that make sense to non-testers ("requirement 12 is
+at risk because two of its tests fail").
+
+### Roles in testing (FL-1.4.5)
+
+The syllabus describes two roles, which may be held by one person, by different people, or by the whole team:
+
+- The **test management role** owns the test process and the test team: planning, monitoring and control, and
+  completion. In agile teams the team itself often shares these tasks, and a test manager may coordinate across
+  teams.
+- The **testing role** owns the engineering side: test analysis, design, implementation and execution.
+
+## 1.5 Essential skills and good practices
+
+### Skills (FL-1.5.1)
+
+Good testers combine testing knowledge with thoroughness, care, curiosity, attention to detail and a methodical
+streak. They need strong communication and active listening, because they often deliver bad news, and that news
+should land as useful information rather than as criticism of the author. Analytical, critical and creative
+thinking help with design; technical and domain knowledge help testers understand the product and talk with both
+developers and users.
+
+### The whole team approach (FL-1.5.2)
+
+In a whole team approach, anyone with the right knowledge can do any task, and **everyone is responsible for
+quality**. The team works closely together (in person or virtually), which improves communication and builds on
+everyone's skills. Testers help business representatives write acceptance tests and work with developers on the
+test strategy and automation. Some contexts, such as safety-critical systems, may still require a high level of
+test independence.
+
+### Independence of testing (FL-1.5.3)
+
+Independence ranges from none (authors test their own work), through some (peers on the same team), high
+(testers outside the team but in the same organization), to very high (testers from outside the organization).
+Most projects mix levels: developers test components, a test team tests the system, business people run
+acceptance tests.
+
+<Sorter
+  id="ch1-independence"
+  title="Benefit or drawback of independent testing?"
+  lo="FL-1.5.3"
+  categories={['Benefit', 'Drawback']}
+  items={[
+    { text: "Independent testers bring different assumptions and catch defects the author is blind to.", answer: 'Benefit' },
+    { text: "Developers start to feel quality is someone else's job.", answer: 'Drawback' },
+    { text: "Testers can challenge assumptions stakeholders made in the specification.", answer: 'Benefit' },
+    { text: "The test team becomes isolated and is blamed for late releases.", answer: 'Drawback' },
+    { text: "An adversarial relationship grows between testers and developers.", answer: 'Drawback' },
+  ]}
+/>
+
+## Practice problems
+
+<details>
+<summary>1. A developer finds and removes a null-pointer bug while stepping through code in a debugger. Was this testing?</summary>
+
+No. Finding the cause of a failure and fixing it is **debugging**. Testing would be the activity that triggered
+the failure in the first place, and the confirmation test that checks the fix afterwards (FL-1.1.2).
+</details>
+
+<details>
+<summary>2. Your manager asks you to "make sure there are zero bugs" before release. How do you reply, using two principles?</summary>
+
+Testing can show defects are present but cannot prove there are none (principle 1), and testing every input is
+impossible (principle 2). Offer instead to focus testing on the highest risks and report the residual risk so the
+team can make an informed release decision (FL-1.3.1, FL-1.1.1).
+</details>
+
+<details>
+<summary>3. Name a testware item from analysis, one from design and one from implementation for a password-reset feature.</summary>
+
+Analysis: a prioritized test condition such as "an expired reset link is rejected". Design: a test case with an
+expired link, a valid account and the expected error message. Implementation: the automated script and the test
+data (an account with a link generated 25 hours ago) placed in a regression suite (FL-1.4.3).
+</details>
+
+<Flashcards
+  id="ch1-terms"
+  cards={[
+    { term: 'Test object', def: 'The work product being tested, such as a component, a system or a document.' },
+    { term: 'Test basis', def: 'The body of knowledge tests are derived from: requirements, user stories, designs, code, or even an expert.' },
+    { term: 'Test condition', def: 'A testable aspect of a component or system, identified during analysis. The "what" of testing.' },
+    { term: 'Test case', def: 'A set of preconditions, inputs, actions and expected results built to cover one or more test conditions.' },
+    { term: 'Coverage item', def: 'An attribute derived from test conditions and a technique (for example, a partition or a transition) used to measure coverage.' },
+    { term: 'Testware', def: 'Work products produced during testing, from the plan to the completion report.' },
+    { term: 'Traceability', def: 'The links between test basis elements, testware, results and defects.' },
+    { term: 'Verification', def: 'Checking that the product meets its specified requirements.' },
+    { term: 'Validation', def: 'Checking that the product meets users’ needs in its intended environment.' },
+    { term: 'Root cause', def: 'The fundamental reason a problem occurred. Removing it prevents similar problems.' },
+  ]}
+/>
+
+<Quiz
+  id="ch1-quiz"
+  title="Chapter 1 quiz"
+  questions={[
+    {
+      q: "Which of these is a typical test objective?",
+      options: ['Fixing the defects found during testing', 'Providing information so stakeholders can make decisions', 'Writing the requirements specification', 'Proving the software has no defects'],
+      answer: 1,
+      explain: "Informing decisions is a core objective. Fixing is debugging, writing requirements is not testing, and testing cannot prove there are no defects.",
+      lo: 'FL-1.1.1',
+    },
+    {
+      q: "A batch job fails only when it runs on the last day of a leap-year February. The flawed date calculation has been in the code for three years. What was present for those three years?",
+      options: ['A failure', 'A defect', 'An error', 'A root cause analysis'],
+      answer: 1,
+      explain: "The flaw in the code is the defect. It only became a failure when the code ran under the right condition.",
+      lo: 'FL-1.2.3',
+    },
+    {
+      q: "Which statement best describes quality assurance?",
+      options: ['It is product-oriented and finds defects in the test object', 'It is process-oriented and focuses on preventing defects', 'It is another name for system testing', 'It is the developer’s responsibility only'],
+      answer: 1,
+      explain: "QA improves processes to prevent defects. Testing is a form of quality control, which is product-oriented.",
+      lo: 'FL-1.2.2',
+    },
+    {
+      q: "During which activity are test conditions defined and prioritized?",
+      options: ['Test planning', 'Test analysis', 'Test design', 'Test implementation'],
+      answer: 1,
+      explain: "Analysis decides what to test by defining test conditions. Design then decides how, with test cases.",
+      lo: 'FL-1.4.1',
+    },
+    {
+      q: "A team's automated suite keeps passing, yet customers keep reporting new defects in areas the suite touches. Which principle is most relevant?",
+      options: ['Defects cluster together', 'Tests wear out', 'Early testing saves time and money', 'Testing is context dependent'],
+      answer: 1,
+      explain: "Repeating the same tests finds fewer new defects over time. The suite needs new tests and fresh data.",
+      lo: 'FL-1.3.1',
+    },
+    {
+      q: "Which is a benefit of traceability?",
+      options: ['It removes the need for regression testing', 'It lets you judge the impact of a requirement change on tests', 'It guarantees full coverage', 'It replaces the test plan'],
+      answer: 1,
+      explain: "Following links from the changed requirement to its tests shows what must be updated and rerun.",
+      lo: 'FL-1.4.4',
+    },
+    {
+      q: "Which is a drawback of a high level of test independence?",
+      options: ['Testers recognize different kinds of failures', 'Testers can verify assumptions in the specification', 'Developers may lose a sense of responsibility for quality', 'Testers bring different cognitive biases from the author'],
+      answer: 2,
+      explain: "The other three are benefits. A known drawback is that developers may leave quality to the testers.",
+      lo: 'FL-1.5.3',
+    },
+  ]}
+/>

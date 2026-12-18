@@ -1,0 +1,24 @@
+---
+/** The agile testing quadrants (Marick), arranged in a 2 by 2 grid. */
+const q = [
+  ['Q2', 'Business facing, supports the team', 'Functional tests, examples, story tests, prototypes, simulations', 20, 40],
+  ['Q3', 'Business facing, critiques the product', 'Exploratory, usability, user acceptance testing', 380, 40],
+  ['Q1', 'Technology facing, supports the team', 'Component and component integration tests, mostly automated', 20, 200],
+  ['Q4', 'Technology facing, critiques the product', 'Performance, security, other non-functional tests, smoke tests', 380, 200],
+];
+---
+<figure class="qpl-fig">
+  <svg viewBox="0 0 740 360" role="img" aria-label="Testing quadrants. Q1 technology facing supporting the team, Q2 business facing supporting the team, Q3 business facing critiquing the product, Q4 technology facing critiquing the product.">
+    {q.map(([id, t, ex, x, y]) => (
+      <g transform={`translate(${x}, ${y})`}>
+        <rect width="340" height="140" rx="10" class="qpl-fig-box" />
+        <text x="16" y="32" class="qpl-fig-title">{id}</text>
+        <text x="60" y="32" class="qpl-fig-text">{t}</text>
+        <foreignObject x="16" y="48" width="310" height="86"><p xmlns="http://www.w3.org/1999/xhtml" class="qpl-fig-fo">{ex}</p></foreignObject>
+      </g>
+    ))}
+    <text x="370" y="22" text-anchor="middle" class="qpl-fig-small">Business facing</text>
+    <text x="370" y="356" text-anchor="middle" class="qpl-fig-small">Technology facing</text>
+  </svg>
+  <figcaption>Left column: tests that guide development. Right column: tests that judge the result (FL-5.1.7).</figcaption>
+</figure>

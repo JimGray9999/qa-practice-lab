@@ -1,0 +1,57 @@
+---
+/**
+ * Type a value and see which partition it falls in, and whether it sits on a boundary.
+ * Partitions are whole-number ranges given in order; `min`/`max` may be omitted for open ends.
+ */
+export interface Partition { label: string; min?: number; max?: number; valid: boolean }
+interface Props { id: string; title: string; field: string; partitions: Partition[]; lo?: string }
+const { id, title, field, partitions, lo } = Astro.props;
+const fmt = (p: Partition) =>
+  p.min === undefined ? `${p.max} or less` : p.max === undefined ? `${p.min} or more` : `${p.min} to ${p.max}`;
+// Boundary values: the smallest and largest member of each partition that has them.
+const boundaries = [...new Set(partitions.flatMap((p) => [p.min, p.max]).filter((v) => v !== undefined))].sort((a, b) => a! - b!);
+---
+
+<section class="qpl-box qpl-bva" data-id={id}>
+  <h3>{title}{lo && <span class="qpl-lo">{lo}</span>}</h3>
+  <div class="qpl-bva-line" role="list">
+    {
+      partitions.map((p) => (
+        <div role="listitem" class:list={['qpl-bva-part', p.valid ? 'is-valid' : 'is-invalid']}>
+          <strong>{p.label}</strong>
+          <span>{fmt(p)}</span>
+        </div>
+      ))
+    }
+  </div>
+  <label class="qpl-bva-input">
+    <span>Try a value for {field}:</span>
+    <input type="number" inputmode="numeric" step="1" />
+  </label>
+  <p class="qpl-bva-out" aria-live="polite">Type a whole number to see where it lands.</p>
+  <details>
+    <summary>Show the boundary values</summary>
+    <p>Two-value analysis tests each boundary and its nearest neighbor across the edge: <strong>{boundaries.join(', ')}</strong>.</p>
+  </details>
+  <script is:inline type="application/json" class="qpl-data" set:html={JSON.stringify({ partitions, boundaries }).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.qpl-bva')) {
+    const { partitions, boundaries } = JSON.parse(box.querySelector('.qpl-data')!.textContent || '{}');
+    const input = box.querySelector('input')!;
+    const out = box.querySelector<HTMLElement>('.qpl-bva-out')!;
+    const parts = [...box.querySelectorAll<HTMLElement>('.qpl-bva-part')];
+    input.addEventListener('input', () => {
+      parts.forEach((el) => el.classList.remove('is-hit'));
+      if (input.value === '' || !Number.isInteger(Number(input.value))) { out.textContent = 'Type a whole number to see where it lands.'; return; }
+      const v = Number(input.value);
+      const idx = partitions.findIndex((p: any) => (p.min === undefined || v >= p.min) && (p.max === undefined || v <= p.max));
+      if (idx < 0) { out.textContent = 'That value is outside every partition listed.'; return; }
+      const p = partitions[idx];
+      parts[idx].classList.add('is-hit');
+      const onEdge = boundaries.includes(v);
+      out.textContent = `${v} is in "${p.label}" (${p.valid ? 'valid' : 'invalid'}).` + (onEdge ? ' It is a boundary value.' : ' It is not on a boundary, so it adds little beyond one value already chosen from this partition.');
+    });
+  }
+</script>

@@ -1,0 +1,128 @@
+---
+title: 6. Test tools
+description: The kinds of tools that support testing, and the benefits and risks of test automation.
+sidebar:
+  label: '6. Test tools'
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import Sorter from '../../../components/Sorter.astro';
+import Flashcards from '../../../components/Flashcards.astro';
+
+**Syllabus chapter 6:** FL-6.1.1, FL-6.2.1 · **Time:** about 30 minutes
+
+## 6.1 Tool support for testing (FL-6.1.1)
+
+Tools support many test activities. The syllabus groups them roughly like this:
+
+- **Test management tools:** manage the SDLC, requirements, tests, defects and configuration, which makes the
+  test process more efficient.
+- **Static testing tools:** support reviews and static analysis.
+- **Test design and implementation tools:** help generate test cases, test data and test procedures.
+- **Test execution and coverage tools:** run tests automatically and measure coverage.
+- **Non-functional testing tools:** make possible tests that are hard or impossible by hand, such as load tests.
+- **DevOps tools:** support the delivery pipeline, workflow tracking, automated builds and CI/CD.
+- **Collaboration tools:** help people communicate.
+- **Scalability and deployment tools:** such as virtual machines and containers, which standardize environments.
+- **Anything else that helps:** a spreadsheet is a test tool when you use it for testing.
+
+<Sorter
+  id="ch6-tool-types"
+  title="Which kind of tool is it?"
+  lo="FL-6.1.1"
+  categories={['Test management', 'Static testing', 'Test execution and coverage', 'Non-functional testing', 'DevOps']}
+  items={[
+    { text: 'A linter that flags unused variables and risky patterns.', answer: 'Static testing' },
+    { text: 'A tool that simulates 5,000 users hitting the checkout.', answer: 'Non-functional testing' },
+    { text: 'Playwright running a regression suite and reporting pass or fail.', answer: 'Test execution and coverage' },
+    { text: 'A board linking requirements, test cases and defects.', answer: 'Test management' },
+    { text: 'A pipeline that builds, tests and deploys on every merge.', answer: 'DevOps' },
+    { text: 'A report showing which lines the unit tests executed.', answer: 'Test execution and coverage' },
+  ]}
+/>
+
+## 6.2 Benefits and risks of test automation (FL-6.2.1)
+
+Buying a tool does not make testing better by itself. Introduction, maintenance and training all take effort.
+
+**Potential benefits:**
+
+- Time saved on repetitive manual work, such as regression runs, re-entering the same data and checking against standards
+- Fewer simple human errors through more consistency and repeatability (same tests, same order, same frequency)
+- More objective assessment, such as coverage, and measures too complex for people to work out by hand
+- Easier access to information that supports test management (statistics, graphs, aggregated data)
+- Shorter test execution times, which means earlier defect detection, faster feedback and faster time to market
+- More time for testers to design new, deeper and more effective tests
+
+**Potential risks:**
+
+- Unrealistic expectations about what the tool can do and how easy it is
+- Wrong estimates of the time, cost and effort to introduce the tool, maintain the scripts and change the manual process
+- Using a tool where manual testing would be the better choice
+- Relying on the tool too much and dropping human critical thinking
+- Depending on a vendor that might go out of business, retire the tool, sell it or give poor support
+- Using open-source software that may be abandoned, with no further updates, or with internal parts that need frequent updates
+- A tool that is not compatible with the development platform
+- Choosing a tool that does not meet regulatory or safety requirements
+
+<Sorter
+  id="ch6-benefit-risk"
+  title="Benefit or risk of test automation?"
+  lo="FL-6.2.1"
+  categories={['Benefit', 'Risk']}
+  items={[
+    { text: 'The nightly regression run frees testers for exploratory sessions.', answer: 'Benefit' },
+    { text: 'Management expects automation to find every defect with no upkeep.', answer: 'Risk' },
+    { text: 'The open-source framework the suite depends on has had no release in two years.', answer: 'Risk' },
+    { text: 'The same 400 checks run in the same order every night.', answer: 'Benefit' },
+    { text: 'The team stops looking at the app because "the tests are green".', answer: 'Risk' },
+    { text: 'Faster feedback means defects are found within an hour of the commit.', answer: 'Benefit' },
+  ]}
+/>
+
+<details>
+<summary>Practice problem: your manager wants to automate 100% of the manual test cases in one quarter. What would you say?</summary>
+
+Point out the benefits worth chasing (stable, repetitive regression checks, fast feedback in CI), then the risks:
+unrealistic expectations, maintenance cost of brittle UI scripts, and that some tests (usability, exploratory,
+one-off checks) are better done by people. Suggest starting with the highest-value, most stable regression tests
+and measuring the return. That is also how the Sauce Demo module approaches automation.
+</details>
+
+<Flashcards
+  id="ch6-terms"
+  cards={[
+    { term: 'Test automation', def: 'Using software to run tests, compare results and report, usually with test execution tools.' },
+    { term: 'Static analysis tool', def: 'A tool that examines code or models without running them, such as a linter.' },
+    { term: 'Coverage tool', def: 'A tool that measures which code structures, such as statements or branches, tests have exercised.' },
+    { term: 'Vendor dependency', def: 'The risk that a tool supplier retires the tool, sells it or stops supporting it.' },
+  ]}
+/>
+
+<Quiz
+  id="ch6-quiz"
+  title="Chapter 6 quiz"
+  questions={[
+    {
+      q: "Which is a benefit of test automation?",
+      options: ['It removes the need for test design', 'It gives consistent, repeatable execution of the same tests', 'It never needs maintenance', 'It replaces exploratory testing'],
+      answer: 1,
+      explain: "Repeatability and consistency are classic benefits. The other options are common misconceptions.",
+      lo: 'FL-6.2.1',
+    },
+    {
+      q: "Which is a risk of test automation?",
+      options: ['Shorter execution times', 'More objective coverage measures', 'Underestimating the effort to maintain test scripts', 'Freeing testers to design better tests'],
+      answer: 2,
+      explain: "Inaccurate estimates of introduction and maintenance effort are a recognized risk.",
+      lo: 'FL-6.2.1',
+    },
+    {
+      q: "A team uses containers so every test run starts from the same environment. Which tool category is this?",
+      options: ['Collaboration', 'Scalability and deployment standardization', 'Static testing', 'Test design'],
+      answer: 1,
+      explain: "Virtual machines and containers support scalability and standardized deployment.",
+      lo: 'FL-6.1.1',
+    },
+  ]}
+/>

@@ -1,0 +1,232 @@
+---
+title: 5a. Test planning
+description: Test plans, release and iteration planning, entry and exit criteria, estimation with a live three-point calculator, prioritization, the test pyramid and the testing quadrants.
+sidebar:
+  label: '5a. Test planning'
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import Sorter from '../../../components/Sorter.astro';
+import ThreePoint from '../../../components/ThreePoint.astro';
+import Flashcards from '../../../components/Flashcards.astro';
+import Pyramid from '../../../components/diagrams/Pyramid.astro';
+import Quadrants from '../../../components/diagrams/Quadrants.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Syllabus section 5.1:** FL-5.1.1 to FL-5.1.7 · **Time:** about 75 minutes
+
+## The test plan (FL-5.1.1)
+
+A test plan describes the objectives, resources and processes for a test project. It records how testing will
+meet its objectives, shows that testing follows the test policy and strategy, and forces the team to think about
+risks, schedules, people, tools, costs and effort before they become problems. The thinking matters more than
+the document.
+
+Typical contents include: the context (scope, objectives, constraints, test basis), assumptions and constraints,
+stakeholders and their roles, communication, the risk register, the test approach (levels, types, techniques,
+deliverables, entry and exit criteria, independence, metrics, data and environment needs), and the budget and
+schedule. In Agile teams the plan is often light and lives alongside the backlog.
+
+## Release and iteration planning (FL-5.1.2)
+
+- **Release planning** looks ahead to a whole product release. Testers help write testable user stories and
+  acceptance criteria, take part in product and quality risk analysis, estimate test effort for the release,
+  decide the test approach and plan the testing for the release.
+- **Iteration planning** looks ahead to one iteration. Testers take part in detailed risk analysis of the stories,
+  check testability, break stories into tasks (especially testing tasks), estimate testing effort, and identify
+  and refine functional and non-functional aspects of the test object.
+
+## Entry and exit criteria (FL-5.1.3)
+
+**Entry criteria** are the preconditions for starting an activity. **Exit criteria** say what must be true to
+declare an activity complete. Typical entry criteria cover available resources (people, tools, environments,
+data, budget, time), available testware (test basis, testable requirements, stories, test cases) and the initial
+quality of the test object (for example, smoke tests pass). Typical exit criteria are measures of thoroughness
+(coverage reached, unresolved defects, defect density, failed tests) and binary completion checks (planned tests
+run, static testing done, defects reported, regression tests automated). Running out of time or budget can also
+be a valid exit, as long as stakeholders accept the risk of stopping.
+
+In Agile, exit criteria are often called the **Definition of Done** and entry criteria for a story the
+**Definition of Ready**.
+
+<Sorter
+  id="ch5a-criteria"
+  title="Entry criterion or exit criterion?"
+  lo="FL-5.1.3"
+  categories={['Entry criterion', 'Exit criterion']}
+  items={[
+    { text: 'The test environment is set up and the smoke test passes.', answer: 'Entry criterion' },
+    { text: 'Statement coverage of the payment module has reached 85%.', answer: 'Exit criterion' },
+    { text: 'The user story has acceptance criteria the whole team agrees with.', answer: 'Entry criterion' },
+    { text: 'No open defects of critical severity remain.', answer: 'Exit criterion' },
+    { text: 'Test data for the new tax rules has been loaded.', answer: 'Entry criterion' },
+    { text: 'All planned regression tests have been run and the results reported.', answer: 'Exit criterion' },
+  ]}
+/>
+
+## Estimation techniques (FL-5.1.4)
+
+Estimates are predictions, not promises. They improve with good historical data and get less reliable the larger
+and more complex the work. Four techniques appear in the syllabus:
+
+- **Estimation based on ratios:** use figures from earlier projects in the same organization, such as the ratio of
+  development effort to test effort.
+- **Extrapolation:** measure early in the current project and project forward, for example averaging test effort
+  over the last three iterations to estimate the next one.
+- **Wideband Delphi:** experts estimate separately, discuss the differences, then estimate again until they
+  converge. Planning Poker is an Agile variant.
+- **Three-point estimation:** experts give an optimistic (a), most likely (m) and pessimistic (b) figure. The
+  estimate is E = (a + 4m + b) / 6 and the standard deviation is SD = (b − a) / 6, so the result is E ± SD.
+
+<ThreePoint id="ch5a-3pt" a={4} m={6} b={14} unit="person-days" />
+
+<details>
+<summary>Worked example: ratio-based estimation</summary>
+
+On your last three projects, test effort was about 40% of development effort. The new project is estimated at
+500 person-days of development. A ratio estimate puts testing at roughly 0.4 × 500 = 200 person-days. It only
+holds if the new project is similar in size, technology and team to the earlier ones.
+</details>
+
+## Prioritizing test cases (FL-5.1.5)
+
+Once tests exist, the order you run them in matters. Common strategies:
+
+- **Risk-based:** run tests for the most important risks first.
+- **Coverage-based:** run first the tests that reach the most coverage (such as statement coverage).
+- **Additional coverage-based:** start with the highest-coverage test, then each next test is the one that adds
+  the most coverage not yet reached.
+- **Requirements-based:** follow the priority stakeholders gave the requirements.
+
+Ideally the order follows the priority, but **dependencies** can force a change: if a high-priority test depends
+on a lower-priority one, the lower-priority one runs first. Availability of resources, such as tools, environments
+or people that are only around for a short window, can also shape the order.
+
+<details>
+<summary>Exercise: order these tests.</summary>
+
+Priorities (1 is highest): **TC-A** (2), **TC-B** (1), **TC-C** (3), **TC-D** (1). TC-B needs data that TC-C
+creates. TC-D has no dependencies.
+
+One valid order: **TC-D, TC-C, TC-B, TC-A.** TC-D goes first (top priority, no dependency). TC-B is also top
+priority but needs TC-C, so TC-C runs just before it. TC-A follows. Starting with TC-C, TC-B, TC-D, TC-A is also
+acceptable; what matters is that TC-C precedes TC-B and that the top-priority tests are not left waiting behind
+TC-A.
+</details>
+
+## The test pyramid (FL-5.1.6)
+
+<Pyramid />
+
+The pyramid says that tests differ in granularity, and a healthy suite has many small, fast, isolated tests at
+the bottom and fewer large, slow, end-to-end tests at the top. Layer names vary between models. The point is the
+shape: push each check to the lowest layer that can catch the problem.
+
+## The testing quadrants (FL-5.1.7)
+
+<Quadrants />
+
+The quadrants (from Brian Marick's model, adopted widely in Agile) group test types along two axes: whether they
+face the **business** or the **technology**, and whether they **support the team** while building or
+**critique the product** once built.
+
+- **Q1** (technology, supports the team): component and component integration tests, usually automated, often in CI.
+- **Q2** (business, supports the team): functional tests, examples, story tests, prototypes and simulations. Often
+  checking acceptance criteria; manual or automated.
+- **Q3** (business, critiques the product): exploratory testing, usability testing, user acceptance testing.
+  Usually manual and user-oriented.
+- **Q4** (technology, critiques the product): smoke tests and non-functional tests other than usability, such as
+  performance and security. Often automated.
+
+<Sorter
+  id="ch5a-quadrants"
+  title="Which quadrant?"
+  lo="FL-5.1.7"
+  categories={['Q1', 'Q2', 'Q3', 'Q4']}
+  items={[
+    { text: 'Unit tests for a date-parsing function, run on every commit.', answer: 'Q1' },
+    { text: 'A load test with 2,000 simulated users.', answer: 'Q4' },
+    { text: 'Real users try the new checkout and say where they get stuck.', answer: 'Q3' },
+    { text: 'Automated checks that a story meets its Given/When/Then criteria.', answer: 'Q2' },
+    { text: 'A time-boxed exploratory session on the returns flow.', answer: 'Q3' },
+    { text: 'A security scan of the login API.', answer: 'Q4' },
+  ]}
+/>
+
+## Practice problems
+
+<details>
+<summary>1. Experts estimate a = 6, m = 9, b = 18 person-days. What does three-point estimation give?</summary>
+
+E = (6 + 36 + 18) / 6 = 10. SD = (18 − 6) / 6 = 2. So 10 ± 2 person-days. Try the numbers in the calculator above.
+</details>
+
+<details>
+<summary>2. The deadline arrives and 15% of the planned tests have not run. Can testing stop?</summary>
+
+It can, if stakeholders review the remaining risk and accept it. Running out of time is a recognized exit
+condition, but the decision and the untested risk should be visible, not hidden (FL-5.1.3).
+</details>
+
+<Flashcards
+  id="ch5a-terms"
+  cards={[
+    { term: 'Test plan', def: 'A description of the objectives, resources and processes for a test project.' },
+    { term: 'Entry criteria', def: 'Preconditions that must hold before an activity starts.' },
+    { term: 'Exit criteria', def: 'Conditions that must hold to declare an activity complete.' },
+    { term: 'Definition of Done', def: 'The Agile name for exit criteria, such as for a story or a release.' },
+    { term: 'Wideband Delphi', def: 'Experts estimate alone, discuss the differences, and repeat until they converge.' },
+    { term: 'Three-point estimate', def: 'E = (a + 4m + b) / 6, with SD = (b − a) / 6.' },
+    { term: 'Test pyramid', def: 'Many small, fast, low-level tests and fewer large, slow, high-level ones.' },
+    { term: 'Testing quadrants', def: 'Test types grouped by business or technology facing, and supporting the team or critiquing the product.' },
+  ]}
+/>
+
+<Quiz
+  id="ch5a-quiz"
+  title="Chapter 5a quiz"
+  questions={[
+    {
+      q: "Which is an example of an entry criterion?",
+      options: ['Branch coverage reaches 90%', 'The test environment is available and working', 'All critical defects are fixed', 'The test summary report is approved'],
+      answer: 1,
+      explain: "Entry criteria are preconditions for starting, such as an available environment. The others are about finishing.",
+      lo: 'FL-5.1.3',
+    },
+    {
+      q: "Experts give a = 2, m = 5, b = 14 days. What is the three-point estimate?",
+      options: ['5 days', '6 days', '7 days', '8 days'],
+      answer: 1,
+      explain: "(2 + 20 + 14) / 6 = 36 / 6 = 6 days. SD is (14 − 2) / 6 = 2.",
+      lo: 'FL-5.1.4',
+    },
+    {
+      q: "A team averages test effort over its last three sprints to estimate the next. Which technique is this?",
+      options: ['Wideband Delphi', 'Three-point estimation', 'Extrapolation', 'Estimation based on ratios'],
+      answer: 2,
+      explain: "Extrapolation uses measurements from the current project to project forward.",
+      lo: 'FL-5.1.4',
+    },
+    {
+      q: "Which statement about the test pyramid is correct?",
+      options: ['Top-level tests are the fastest to run', 'Lower layers usually contain more, smaller tests', 'Every project must use exactly three layers', 'It ranks tests by business priority'],
+      answer: 1,
+      explain: "The pyramid shows many small, isolated tests at the bottom and fewer large tests at the top. Layer names and counts vary.",
+      lo: 'FL-5.1.6',
+    },
+    {
+      q: "Usability testing with real users belongs in which testing quadrant?",
+      options: ['Q1', 'Q2', 'Q3', 'Q4'],
+      answer: 2,
+      explain: "Q3 is business-facing and critiques the product: exploratory, usability and user acceptance testing.",
+      lo: 'FL-5.1.7',
+    },
+    {
+      q: "How does a tester typically contribute to iteration planning?",
+      options: ['By approving the release budget', 'By breaking user stories into testing tasks and estimating them', 'By writing the test policy', 'By choosing the development framework'],
+      answer: 1,
+      explain: "In iteration planning testers analyze story risks, check testability, split stories into tasks and estimate test effort.",
+      lo: 'FL-5.1.2',
+    },
+  ]}
+/>

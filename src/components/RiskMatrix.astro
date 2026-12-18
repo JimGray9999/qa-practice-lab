@@ -1,0 +1,49 @@
+---
+/** Rate each product risk for likelihood and impact (1 to 5) and see the ranked risk levels. */
+interface Props { id: string; title?: string; risks: string[] }
+const { id, title = 'Rate the risks', risks } = Astro.props;
+const scale = [1, 2, 3, 4, 5];
+---
+
+<section class="qpl-box qpl-risk" data-id={id}>
+  <h3>{title}<span class="qpl-lo">FL-5.2.1</span></h3>
+  <table>
+    <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Level</th></tr></thead>
+    <tbody>
+      {risks.map((r) => (
+        <tr data-risk={r}>
+          <td>{r}</td>
+          <td><select name="l" aria-label={`Likelihood: ${r}`}>{scale.map((n) => <option value={n} selected={n === 3}>{n}</option>)}</select></td>
+          <td><select name="i" aria-label={`Impact: ${r}`}>{scale.map((n) => <option value={n} selected={n === 3}>{n}</option>)}</select></td>
+          <td class="qpl-risk-level"></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p><strong>Test in this order:</strong></p>
+  <ol class="qpl-risk-rank" aria-live="polite"></ol>
+</section>
+
+<script>
+  const band = (s: number) => (s >= 15 ? ['High', 'test deeply, early, with several techniques'] : s >= 8 ? ['Medium', 'test the main paths and key boundaries'] : ['Low', 'light checks, or accept the risk']);
+  for (const box of document.querySelectorAll<HTMLElement>('.qpl-risk')) {
+    const rows = [...box.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const rank = box.querySelector<HTMLOListElement>('.qpl-risk-rank')!;
+    const update = () => {
+      const scored = rows.map((tr) => {
+        const l = Number(tr.querySelector<HTMLSelectElement>('select[name="l"]')!.value);
+        const i = Number(tr.querySelector<HTMLSelectElement>('select[name="i"]')!.value);
+        const s = l * i;
+        const [lvl] = band(s);
+        const cell = tr.querySelector<HTMLElement>('.qpl-risk-level')!;
+        cell.textContent = `${s} (${lvl})`;
+        cell.dataset.level = lvl;
+        return { name: tr.dataset.risk!, s };
+      });
+      scored.sort((x, y) => y.s - x.s);
+      rank.replaceChildren(...scored.map(({ name, s }) => { const li = document.createElement('li'); const [lvl, what] = band(s); li.textContent = `${name}: ${lvl} (${s}), ${what}`; return li; }));
+    };
+    box.addEventListener('change', update);
+    update();
+  }
+</script>

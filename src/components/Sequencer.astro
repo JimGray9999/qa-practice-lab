@@ -1,0 +1,57 @@
+---
+/** Put steps in order with up and down buttons, then check. `steps` is given in the correct order. */
+interface Props { id: string; title: string; prompt?: string; steps: string[]; lo?: string }
+const { id, title, prompt, steps, lo } = Astro.props;
+// A fixed scramble so the page renders the same every time: reverse, then rotate by two.
+const order = steps.map((_, k) => k).reverse();
+const scrambled = [...order.slice(2), ...order.slice(0, 2)];
+---
+
+<section class="qpl-box qpl-seq" data-id={id}>
+  <h3>{title}{lo && <span class="qpl-lo">{lo}</span>}</h3>
+  {prompt && <p>{prompt}</p>}
+  <ol class="qpl-seq-list">
+    {
+      scrambled.map((k) => (
+        <li data-pos={k}>
+          <span class="qpl-seq-text">{steps[k]}</span>
+          <span class="qpl-seq-btns">
+            <button type="button" class="qpl-up" aria-label={`Move up: ${steps[k]}`}>Up</button>
+            <button type="button" class="qpl-down" aria-label={`Move down: ${steps[k]}`}>Down</button>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="qpl-actions">
+    <button type="button" class="qpl-check">Check order</button>
+    <span class="qpl-score" aria-live="polite"></span>
+  </div>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.qpl-seq')) {
+    const list = box.querySelector<HTMLOListElement>('.qpl-seq-list')!;
+    const score = box.querySelector<HTMLElement>('.qpl-score')!;
+    list.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button');
+      if (!btn) return;
+      const li = btn.closest('li')!;
+      if (btn.classList.contains('qpl-up') && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+      if (btn.classList.contains('qpl-down') && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+      for (const x of list.children) x.classList.remove('is-right', 'is-wrong');
+      score.textContent = '';
+      btn.focus();
+    });
+    box.querySelector('.qpl-check')!.addEventListener('click', () => {
+      let right = 0;
+      [...list.children].forEach((li, idx) => {
+        const ok = Number((li as HTMLElement).dataset.pos) === idx;
+        if (ok) right++;
+        li.classList.toggle('is-right', ok);
+        li.classList.toggle('is-wrong', !ok);
+      });
+      score.textContent = right === list.children.length ? 'All in the right order.' : `${right} of ${list.children.length} in the right place`;
+    });
+  }
+</script>

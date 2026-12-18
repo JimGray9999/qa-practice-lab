@@ -1,0 +1,54 @@
+---
+/** A deck of terms. Tap the card to flip it, then move on. Definitions are written for this site. */
+export interface Card { term: string; def: string }
+interface Props { id: string; title?: string; cards: Card[] }
+const { id, title = 'Key terms', cards } = Astro.props;
+---
+
+<section class="qpl-box qpl-cards" data-id={id}>
+  <h3>{title}</h3>
+  <button type="button" class="qpl-card" aria-live="polite">
+    <span class="qpl-card-face qpl-card-term"></span>
+    <span class="qpl-card-face qpl-card-def" hidden></span>
+    <span class="qpl-card-hint">Tap to flip</span>
+  </button>
+  <div class="qpl-actions">
+    <button type="button" class="qpl-prev">Back</button>
+    <button type="button" class="qpl-next">Next</button>
+    <button type="button" class="qpl-shuffle qpl-reset">Shuffle</button>
+    <span class="qpl-score"></span>
+  </div>
+  <script is:inline type="application/json" class="qpl-data" set:html={JSON.stringify(cards).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.qpl-cards')) {
+    let cards: { term: string; def: string }[] = JSON.parse(box.querySelector('.qpl-data')!.textContent || '[]');
+    let i = 0;
+    const card = box.querySelector<HTMLButtonElement>('.qpl-card')!;
+    const term = box.querySelector<HTMLElement>('.qpl-card-term')!;
+    const def = box.querySelector<HTMLElement>('.qpl-card-def')!;
+    const pos = box.querySelector<HTMLElement>('.qpl-score')!;
+    const show = () => {
+      term.textContent = cards[i].term;
+      def.textContent = cards[i].def;
+      term.hidden = false;
+      def.hidden = true;
+      card.classList.remove('is-flipped');
+      pos.textContent = `${i + 1} of ${cards.length}`;
+    };
+    card.addEventListener('click', () => {
+      const flipped = term.hidden;
+      term.hidden = !flipped;
+      def.hidden = flipped;
+      card.classList.toggle('is-flipped', !flipped);
+    });
+    box.querySelector('.qpl-next')!.addEventListener('click', () => { i = (i + 1) % cards.length; show(); });
+    box.querySelector('.qpl-prev')!.addEventListener('click', () => { i = (i - 1 + cards.length) % cards.length; show(); });
+    box.querySelector('.qpl-shuffle')!.addEventListener('click', () => {
+      for (let k = cards.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [cards[k], cards[j]] = [cards[j], cards[k]]; }
+      i = 0; show();
+    });
+    show();
+  }
+</script>

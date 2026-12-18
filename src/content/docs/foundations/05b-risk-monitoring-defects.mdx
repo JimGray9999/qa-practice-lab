@@ -1,0 +1,250 @@
+---
+title: 5b. Risk, monitoring and defects
+description: Risk likelihood and impact with a live risk matrix, project and product risks, risk control, test metrics and reports, configuration management and writing a good defect report.
+sidebar:
+  label: '5b. Risk, monitoring and defects'
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import Sorter from '../../../components/Sorter.astro';
+import RiskMatrix from '../../../components/RiskMatrix.astro';
+import Flashcards from '../../../components/Flashcards.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Syllabus sections 5.2 to 5.5:** FL-5.2.1 to FL-5.5.1 · **Time:** about 75 minutes
+
+## 5.2 Risk management
+
+### Likelihood and impact (FL-5.2.1)
+
+A **risk** is a potential event, hazard, threat or situation whose occurrence causes an adverse effect. Two
+attributes describe it: **risk likelihood** (how probable it is) and **risk impact** (how bad the harm would be).
+Together they give the **risk level**. A common approach multiplies the two on a simple scale, which is what the
+matrix below does.
+
+<RiskMatrix
+  id="ch5b-risk"
+  title="Rate the risks for an online grocery app"
+  risks={[
+    'Card payments double-charge during peak hours',
+    'The store locator shows the wrong opening hours',
+    'The promo banner image loads slowly',
+    'Allergen information is missing on some products',
+    'A rare screen-reader label is mislabeled on the profile page',
+  ]}
+/>
+
+<details>
+<summary>How we would rate them</summary>
+
+There is no single right answer, but a sensible team would put the double charge and the missing allergen
+information near the top: both have high impact (money and health), and peak load makes the first more likely.
+The slow banner is likely but low impact. The mislabeled control matters for accessibility and may carry legal
+risk, so its impact is easy to underrate. Discussing why you disagree is the point of the exercise.
+</details>
+
+### Project risks and product risks (FL-5.2.2)
+
+- **Project risks** threaten the management and control of the project: organizational issues (delays, wrong
+  estimates, cost cuts), people issues (skills, conflicts, communication, staff shortages), technical issues
+  (scope creep, poor tool support) and supplier issues (a third party failing to deliver, a supplier going out of
+  business). They affect schedule, budget or scope.
+- **Product risks** are about quality characteristics: missing or wrong functionality, incorrect calculations,
+  runtime errors, poor architecture, inefficient algorithms, slow responses, poor user experience, security
+  vulnerabilities. They can lead to user dissatisfaction, lost revenue, reputational damage, fines, physical harm
+  or even loss of life.
+
+<Sorter
+  id="ch5b-proj-prod"
+  title="Project risk or product risk?"
+  lo="FL-5.2.2"
+  categories={['Project risk', 'Product risk']}
+  items={[
+    { text: 'The only performance tester is moving to another team next month.', answer: 'Project risk' },
+    { text: 'The tax calculation may round incorrectly for some states.', answer: 'Product risk' },
+    { text: 'The vendor building the payment module may deliver late.', answer: 'Project risk' },
+    { text: 'Search results may take more than 5 seconds under load.', answer: 'Product risk' },
+    { text: 'Requirements keep growing during the iteration.', answer: 'Project risk' },
+    { text: 'Session tokens may not expire after logout.', answer: 'Product risk' },
+  ]}
+/>
+
+### Product risk analysis (FL-5.2.3)
+
+Risk analysis has two parts. **Risk identification** produces a list of risks, through brainstorming, workshops,
+interviews or cause-effect diagrams. **Risk assessment** categorizes them, rates their likelihood and impact, and
+prioritizes them, using quantitative or qualitative methods (or a mix, such as the matrix above).
+
+The results shape testing: which levels and types to use, the techniques and the coverage to aim for, the
+effort for each item, the order of testing, and whether to add activities beyond testing to reduce risk.
+
+### Product risk control (FL-5.2.4)
+
+Risk control covers **risk mitigation** (putting the planned responses in place) and **risk monitoring**
+(checking that they work, and spotting new risks). Responses to an analyzed risk include mitigation through
+testing, acceptance, transfer (for example to an insurer or supplier) and a contingency plan. Testing reduces
+risk by choosing testers with the right experience, the right independence, reviews and static analysis, suitable
+techniques and coverage, the right test types, and dynamic testing, including regression testing.
+
+## 5.3 Test monitoring, test control and test completion
+
+### Metrics (FL-5.3.1)
+
+**Test monitoring** gathers information about testing to judge progress and whether exit criteria are met.
+**Test control** uses that information to steer: for example reprioritizing tests when a risk becomes an issue,
+changing the schedule when an environment arrives late, or adding entry and exit criteria for retested fixes.
+**Test completion** collects data from finished activities to consolidate experience and testware.
+
+Common metric categories: project progress (task completion, resource use, effort), test progress (test cases
+implemented and run, pass and fail counts, execution time), product quality (availability, response time, mean
+time to failure), defects (found and fixed, density, detection percentage), risk (residual risk level), coverage
+(requirements, code) and cost (cost of testing, cost of quality).
+
+### Reports (FL-5.3.2)
+
+- **Test progress reports** go out regularly during testing to support ongoing control. They typically cover the
+  test period, progress against the plan including deviations, obstacles and workarounds, metrics, new or changed
+  risks, and the testing planned for the next period.
+- **Test completion reports** come at the end of a level, iteration or project. They typically include a summary,
+  an evaluation of quality against the plan, deviations from the plan, obstacles, metrics, unmitigated risks and
+  unfixed defects, and lessons learned.
+
+Different audiences need different detail: a team stand-up and a steering committee should not get the same
+report.
+
+### Communicating status (FL-5.3.3)
+
+Options include verbal communication with team members, dashboards (CI/CD boards, task boards, burn-down charts),
+electronic channels (email, chat) and online documentation, as well as formal reports. Pick the channel to suit
+the audience, how often they need it, and how formal it has to be. A distributed team may need more formal
+channels than one that sits together.
+
+## 5.4 Configuration management (FL-5.4.1)
+
+Configuration management identifies, controls and tracks work products such as test plans, test cases, test
+scripts, test results, test logs and reports as **configuration items**. It records which versions belong
+together in a **baseline**, which can only be changed through formal change control, and it lets the team
+reproduce a previous baseline. For testing, it means you can always say exactly which version of the test object
+and the testware produced a result. In DevOps, automated CM is usually part of the pipeline.
+
+## 5.5 Defect management (FL-5.5.1)
+
+A defect report has three purposes: give the people who fix it enough information to resolve it, provide a way to
+track the quality of the work product, and suggest ideas for improving the development and test process.
+
+Typical contents of a defect report:
+
+- A unique identifier, title and short summary
+- The date, issuing organization and author
+- The test object and test environment
+- The context (test case, activity, SDLC phase, technique or checklist used)
+- A description that lets someone reproduce the failure: steps, test logs, screenshots, recordings
+- Expected and actual results
+- Severity (impact on stakeholders or requirements)
+- Priority (urgency to fix)
+- Status (such as open, deferred, duplicate, waiting to be fixed, awaiting confirmation testing, reopened, closed, rejected)
+- References, such as to the test case
+
+<details>
+<summary>Exercise: improve this defect report.</summary>
+
+**Original:** "Checkout broken. Doesn't work on my phone. Please fix ASAP!!"
+
+What is missing: no identifier, no environment (device, OS, browser, app version), no steps, no expected or
+actual result, no evidence, and the severity and priority are feelings rather than judgments.
+
+**A better version:**
+
+- **Title:** Pay button does nothing on the payment step for Visa cards on iOS Safari
+- **Environment:** iPhone 14, iOS 18.1, Safari, build 2.7.0, staging
+- **Steps:** 1. Sign in as a test user. 2. Add any item to the cart. 3. Go to checkout and enter the test Visa card.
+  4. Tap Pay.
+- **Expected:** The order confirmation page appears.
+- **Actual:** Nothing happens. No error is shown. The console shows a script error (log attached).
+- **Reproducibility:** 5 of 5 tries. Does not happen with Mastercard or on Chrome for Android.
+- **Severity:** High (customers cannot pay). **Priority:** to be set with the product owner.
+- **Attachments:** screen recording, console log. **Test case:** TC-CHK-014.
+
+The "does not happen with" line is the most valuable sentence for a developer, because it narrows where to look.
+</details>
+
+## Practice problems
+
+<details>
+<summary>1. A key supplier may deliver an interface late. What kind of risk is it, and what are two possible responses?</summary>
+
+A project risk. Possible responses: a contingency plan (test with a stub or service virtualization until the
+interface arrives), mitigation (agree interim drops with the supplier), or transfer through contract terms. Its
+effect is on schedule, not directly on product quality (FL-5.2.2, FL-5.2.4).
+</details>
+
+<details>
+<summary>2. Which is a sign that you need test control, not just test monitoring?</summary>
+
+Monitoring shows that the critical defect count is rising and the test environment has been down for two days.
+Control is the action taken in response, such as reprioritizing the remaining tests by risk and asking for more
+environment time (FL-5.3.1).
+</details>
+
+<Flashcards
+  id="ch5b-terms"
+  cards={[
+    { term: 'Risk level', def: 'The combination of risk likelihood and risk impact.' },
+    { term: 'Project risk', def: 'A risk to managing and controlling the project, such as delays, staffing or suppliers.' },
+    { term: 'Product risk', def: 'A risk to the quality of the product, such as wrong calculations or poor performance.' },
+    { term: 'Risk mitigation', def: 'Putting the planned responses to an assessed risk in place.' },
+    { term: 'Test control', def: 'Acting on monitoring information to steer testing toward its objectives.' },
+    { term: 'Test completion report', def: 'A report at the end of a level, iteration or project summarizing results, quality and lessons learned.' },
+    { term: 'Baseline', def: 'An approved set of configuration items that can only change through formal change control.' },
+    { term: 'Severity vs priority', def: 'Severity is the impact of a defect. Priority is how urgently it should be fixed.' },
+  ]}
+/>
+
+<Quiz
+  id="ch5b-quiz"
+  title="Chapter 5b quiz"
+  questions={[
+    {
+      q: "What determines the risk level?",
+      options: ['Likelihood and impact', 'Severity and priority', 'Cost and schedule', 'Coverage and defect density'],
+      answer: 0,
+      explain: "Risk level combines how likely the risk is and how much harm it would cause.",
+      lo: 'FL-5.2.1',
+    },
+    {
+      q: "Which is a product risk?",
+      options: ['The test lead resigns', 'The budget is cut by 20%', 'The app may expose customer data through an insecure API', 'The test tool license expires'],
+      answer: 2,
+      explain: "A security vulnerability is a risk to product quality. The others threaten the project.",
+      lo: 'FL-5.2.2',
+    },
+    {
+      q: "Buying insurance against a supplier failing is an example of which risk response?",
+      options: ['Mitigation through testing', 'Acceptance', 'Transfer', 'Contingency'],
+      answer: 2,
+      explain: "Transferring moves the consequence to a third party.",
+      lo: 'FL-5.2.4',
+    },
+    {
+      q: "Which item belongs in a test completion report rather than only a progress report?",
+      options: ['Testing planned for the next period', 'Lessons learned', 'Today\'s blocked tests', 'The current sprint burn-down'],
+      answer: 1,
+      explain: "Lessons learned are part of completion. Plans for the next period belong in progress reports.",
+      lo: 'FL-5.3.2',
+    },
+    {
+      q: "What does configuration management give testing?",
+      options: ['Automatic test generation', 'Traceable, uniquely identified versions of the test object and testware', 'A defect severity scale', 'Risk-based prioritization'],
+      answer: 1,
+      explain: "CM identifies and controls versions so results can be tied to exactly what was tested.",
+      lo: 'FL-5.4.1',
+    },
+    {
+      q: "A defect blocks no users today but must be fixed before a regulatory deadline next week. How would you describe it?",
+      options: ['High severity, low priority', 'Low severity, high priority', 'It should not be reported', 'Duplicate'],
+      answer: 1,
+      explain: "Its current impact is small (severity) but the urgency to fix it is high (priority). Real ratings depend on context.",
+      lo: 'FL-5.5.1',
+    },
+  ]}
+/>

@@ -1,0 +1,32 @@
+---
+/** Three-point estimation calculator: E = (a + 4m + b) / 6 and SD = (b - a) / 6. */
+interface Props { id: string; a?: number; m?: number; b?: number; unit?: string }
+const { id, a = 4, m = 6, b = 14, unit = 'person-days' } = Astro.props;
+---
+
+<section class="qpl-box qpl-3pt" data-id={id} data-unit={unit}>
+  <h3>Three-point estimate calculator<span class="qpl-lo">FL-5.1.4</span></h3>
+  <div class="qpl-3pt-grid">
+    <label>Optimistic (a)<input type="number" min="0" step="0.5" name="a" value={a} /></label>
+    <label>Most likely (m)<input type="number" min="0" step="0.5" name="m" value={m} /></label>
+    <label>Pessimistic (b)<input type="number" min="0" step="0.5" name="b" value={b} /></label>
+  </div>
+  <p class="qpl-3pt-out" aria-live="polite"></p>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.qpl-3pt')) {
+    const unit = box.dataset.unit;
+    const out = box.querySelector<HTMLElement>('.qpl-3pt-out')!;
+    const val = (n: string) => Number(box.querySelector<HTMLInputElement>(`input[name="${n}"]`)!.value);
+    const r = (x: number) => Math.round(x * 100) / 100;
+    const update = () => {
+      const a = val('a'), m = val('m'), b = val('b');
+      if (!(a <= m && m <= b)) { out.textContent = 'Keep a ≤ m ≤ b: the optimistic guess is the smallest and the pessimistic one the largest.'; return; }
+      const e = (a + 4 * m + b) / 6, sd = (b - a) / 6;
+      out.textContent = `E = (${a} + 4 × ${m} + ${b}) / 6 = ${r(e)} ${unit}. SD = (${b} − ${a}) / 6 = ${r(sd)}. Report it as ${r(e)} ± ${r(sd)}, so roughly ${r(e - sd)} to ${r(e + sd)} ${unit}.`;
+    };
+    box.addEventListener('input', update);
+    update();
+  }
+</script>

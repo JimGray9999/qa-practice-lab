@@ -1,0 +1,312 @@
+---
+title: Practice exam
+description: 40 original multiple-choice questions across all six CTFL v4.0.1 chapters, with explanations and LO codes.
+sidebar:
+  label: Practice exam
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Set a timer for 60 minutes, answer all 40 questions, then press **Check answers** at the bottom. Aim for 26 or
+more. The questions are written for this site and are spread across the chapters in roughly the same proportion
+as the real exam, but they are not official ISTQB questions. Each one shows the learning objective it targets, so
+you can go back to that section if you miss it.
+
+<Aside type="tip">
+Read every option before you choose. Many questions have two options that look right; the best answer is the one
+that fits the exact words of the question.
+</Aside>
+
+<Quiz
+  id="ctfl-practice-exam-1"
+  title="CTFL practice exam"
+  questions={[
+    {
+      q: "Which of these is a typical objective of testing?",
+      options: ['Proving the software has no defects', 'Building confidence in the quality of the test object', 'Debugging the code', 'Writing the requirements'],
+      answer: 1,
+      explain: "Testing can build confidence and reduce risk, but it cannot prove the absence of defects. Debugging is a separate activity.",
+      lo: 'FL-1.1.1',
+    },
+    {
+      q: "A developer misreads a requirement and writes a wrong condition. A user later sees the wrong discount. What is the wrong condition in the code?",
+      options: ['An error', 'A defect', 'A failure', 'A root cause'],
+      answer: 1,
+      explain: "The misreading is the error (human action), the wrong code is the defect, and the wrong discount the user sees is the failure.",
+      lo: 'FL-1.2.3',
+    },
+    {
+      q: "Which principle explains why running the same regression tests unchanged finds fewer new defects over time?",
+      options: ['Defects cluster together', 'Tests wear out', 'Testing is context dependent', 'Absence-of-defects fallacy'],
+      answer: 1,
+      explain: "Repeating the same tests stops finding new defects, so tests need to be reviewed and updated.",
+      lo: 'FL-1.3.1',
+    },
+    {
+      q: "During which test activity are test conditions identified and prioritized?",
+      options: ['Test planning', 'Test analysis', 'Test implementation', 'Test completion'],
+      answer: 1,
+      explain: "Test analysis answers 'what to test' by analyzing the test basis and defining test conditions.",
+      lo: 'FL-1.4.1',
+    },
+    {
+      q: "What does traceability between test cases and requirements make possible?",
+      options: ['Automatic code generation', 'Assessing coverage and the impact of changes', 'Removing the need for reviews', 'Faster test execution'],
+      answer: 1,
+      explain: "Traceability supports coverage evaluation, impact analysis and audits.",
+      lo: 'FL-1.4.4',
+    },
+    {
+      q: "Which is a benefit of independent testing?",
+      options: ['Testers find different kinds of failures because they bring different perspectives', 'Developers no longer need to test their own code', 'Communication with developers always improves', 'It removes the need for test planning'],
+      answer: 0,
+      explain: "Independent testers recognize different kinds of failures. A drawback is possible isolation from the development team.",
+      lo: 'FL-1.5.3',
+    },
+    {
+      q: "Which skill is most important for a tester when reporting a defect to a developer?",
+      options: ['Pointing out who made the mistake', 'Communicating the problem objectively and constructively', 'Fixing the code themselves', 'Escalating straight to management'],
+      answer: 1,
+      explain: "Good communication keeps the focus on the work product, not the person, and helps the defect get fixed.",
+      lo: 'FL-1.5.1',
+    },
+    {
+      q: "In the whole-team approach, who is responsible for quality?",
+      options: ['Only testers', 'Only the product owner', 'Everyone on the team', 'The QA manager'],
+      answer: 2,
+      explain: "The whole-team approach makes quality a shared responsibility.",
+      lo: 'FL-1.5.2',
+    },
+    {
+      q: "Which is a good testing practice that applies to any SDLC?",
+      options: ['Test analysis for a level starts after that level is finished', 'Every development activity has a corresponding test activity', 'Only system testing needs a test basis', 'Testers join only when the code is complete'],
+      answer: 1,
+      explain: "Every development activity having a test activity, and starting test analysis early, are good practices in any lifecycle.",
+      lo: 'FL-2.1.2',
+    },
+    {
+      q: "In test-driven development (TDD), what comes first?",
+      options: ['Writing production code', 'Writing a failing test', 'Writing acceptance criteria in Given/When/Then', 'Running a performance test'],
+      answer: 1,
+      explain: "TDD writes a test first, then just enough code to pass it, then refactors.",
+      lo: 'FL-2.1.3',
+    },
+    {
+      q: "Which is an example of shift left?",
+      options: ['Running all tests just before release', 'Reviewing the specification before any code is written', 'Moving testing to an outside vendor', 'Testing only in production'],
+      answer: 1,
+      explain: "Shift left means testing earlier, such as reviewing specifications from a tester's point of view.",
+      lo: 'FL-2.1.5',
+    },
+    {
+      q: "Which test level focuses on the interfaces and interactions between separate systems?",
+      options: ['Component testing', 'Component integration testing', 'System integration testing', 'Acceptance testing'],
+      answer: 2,
+      explain: "System integration testing covers interfaces between systems and with external services.",
+      lo: 'FL-2.2.1',
+    },
+    {
+      q: "Checking that a fix did not break other parts of the system is:",
+      options: ['Confirmation testing', 'Regression testing', 'Acceptance testing', 'Static testing'],
+      answer: 1,
+      explain: "Regression testing looks for unwanted side effects. Confirmation testing checks the fix itself.",
+      lo: 'FL-2.2.3',
+    },
+    {
+      q: "An application is migrated to a new cloud platform with no functional change. What kind of testing is needed?",
+      options: ['None, since no code changed', 'Maintenance testing', 'Only component testing', 'Only usability testing'],
+      answer: 1,
+      explain: "Migration to another environment is a classic trigger for maintenance testing, including regression.",
+      lo: 'FL-2.3.1',
+    },
+    {
+      q: "Which can static testing find more easily than dynamic testing?",
+      options: ['Memory leaks at runtime', 'Slow response under load', 'Ambiguities and inconsistencies in a specification', 'Crashes on a specific device'],
+      answer: 2,
+      explain: "Specification problems can be found in a review before any code exists.",
+      lo: 'FL-3.1.3',
+    },
+    {
+      q: "Who is responsible for recording review anomalies and decisions during a review meeting?",
+      options: ['The moderator', 'The scribe', 'The author', 'The manager'],
+      answer: 1,
+      explain: "The scribe (recorder) collects anomalies and records review information.",
+      lo: 'FL-3.2.3',
+    },
+    {
+      q: "Which review type is the most formal and follows a defined process with metrics?",
+      options: ['Informal review', 'Walkthrough', 'Technical review', 'Inspection'],
+      answer: 3,
+      explain: "Inspections are the most formal, with a defined process, roles and metrics collection.",
+      lo: 'FL-3.2.4',
+    },
+    {
+      q: "Which is a success factor for reviews?",
+      options: ['Using reviews to evaluate the author\'s performance', 'Splitting large work products into small parts', 'Skipping preparation to save time', 'Inviting as many people as possible'],
+      answer: 1,
+      explain: "Small chunks keep reviewers focused. Using reviews to judge people undermines them.",
+      lo: 'FL-3.2.5',
+    },
+    {
+      q: "A field accepts whole numbers from 10 to 50. Using two-value BVA, which set covers all boundary values?",
+      options: ['10, 50', '9, 10, 50, 51', '9, 10, 11, 49, 50, 51', '0, 10, 50, 100'],
+      answer: 1,
+      explain: "Two-value BVA uses each boundary and its closest neighbor in the adjacent partition: 9, 10, 50 and 51.",
+      lo: 'FL-4.2.2',
+    },
+    {
+      q: "A shipping option has partitions: weight under 1 kg, 1 to 5 kg, over 5 kg, and invalid (zero or negative). What is the minimum number of tests for 100% EP coverage?",
+      options: ['2', '3', '4', '6'],
+      answer: 2,
+      explain: "One test per partition: four partitions, so four tests.",
+      lo: 'FL-4.2.1',
+    },
+    {
+      q: "A decision table has 3 independent Boolean conditions. How many columns does the full table have before minimization?",
+      options: ['3', '6', '8', '9'],
+      answer: 2,
+      explain: "2 to the power of 3 is 8 combinations.",
+      lo: 'FL-4.2.3',
+    },
+    {
+      q: "A media player has states Stopped, Playing and Paused. Valid transitions: Stopped to Playing (play), Playing to Paused (pause), Paused to Playing (play), Playing to Stopped (stop) and Paused to Stopped (stop). Each test starts in Stopped and ends the first time the player returns to Stopped. What is the fewest tests that cover every valid transition?",
+      options: ['1', '2', '3', '5'],
+      answer: 1,
+      explain: "Test 1: play, pause, play, stop covers four transitions. Paused to Stopped needs a second test: play, pause, stop. Both stop transitions end a test, so one test cannot cover them both.",
+      lo: 'FL-4.2.4',
+    },
+    {
+      q: "Which statement about coverage is correct?",
+      options: ['100% statement coverage guarantees 100% branch coverage', '100% branch coverage guarantees 100% statement coverage', 'Statement and branch coverage are always equal', 'Coverage can only be measured for black-box tests'],
+      answer: 1,
+      explain: "Exercising every branch executes every statement. The reverse does not hold.",
+      lo: 'FL-4.3.2',
+    },
+    {
+      q: "A test suite executes 45 of 60 executable statements. What is the statement coverage?",
+      options: ['45%', '60%', '75%', '80%'],
+      answer: 2,
+      explain: "45 / 60 = 0.75, so 75%.",
+      lo: 'FL-4.3.1',
+    },
+    {
+      q: "What is a limitation of white-box testing?",
+      options: ['It cannot measure coverage', 'It cannot detect requirements that were never implemented', 'It only works on user interfaces', 'It needs no knowledge of the code'],
+      answer: 1,
+      explain: "If a requirement was never coded, there is no code to cover, so white-box coverage will not reveal the omission.",
+      lo: 'FL-4.3.3',
+    },
+    {
+      q: "A tester uses knowledge of past failures to design tests for 'empty input', 'very long input' and 'special characters'. Which technique is this?",
+      options: ['Equivalence partitioning', 'Error guessing', 'Statement testing', 'State transition testing'],
+      answer: 1,
+      explain: "Designing tests from anticipated errors and past failures is error guessing.",
+      lo: 'FL-4.4.1',
+    },
+    {
+      q: "When is exploratory testing especially useful?",
+      options: ['When specifications are detailed and stable', 'When there are few or inadequate specifications or time is short', 'Only after all scripted tests pass', 'Only for performance testing'],
+      answer: 1,
+      explain: "Exploratory testing works well with thin specifications or time pressure, and complements formal techniques.",
+      lo: 'FL-4.4.2',
+    },
+    {
+      q: "What do the 3 Cs of a user story stand for?",
+      options: ['Code, Compile, Commit', 'Card, Conversation, Confirmation', 'Criteria, Coverage, Completion', 'Customer, Contract, Change'],
+      answer: 1,
+      explain: "Card (the written story), Conversation (shared understanding) and Confirmation (acceptance criteria).",
+      lo: 'FL-4.5.1',
+    },
+    {
+      q: "Which is a scenario-oriented acceptance criterion?",
+      options: ['The password must be 8 to 64 characters.', 'Given a signed-in user, when they tap Log out, then the sign-in page is shown.', 'A table of discount codes and their percentages.', 'The page must load in under 2 seconds.'],
+      answer: 1,
+      explain: "Given/When/Then is the scenario-oriented format. The others are rule-oriented.",
+      lo: 'FL-4.5.2',
+    },
+    {
+      q: "Which is typically part of a test plan?",
+      options: ['The source code', 'The test approach, including levels, types and entry and exit criteria', 'Individual defect reports', 'The release notes'],
+      answer: 1,
+      explain: "A test plan describes objectives, approach, resources, schedule and risks.",
+      lo: 'FL-5.1.1',
+    },
+    {
+      q: "Experts estimate a task at optimistic 3, most likely 7 and pessimistic 17 hours. What is the three-point estimate?",
+      options: ['7 hours', '8 hours', '9 hours', '9.5 hours'],
+      answer: 1,
+      explain: "(3 + 28 + 17) / 6 = 48 / 6 = 8 hours, with SD (17 − 3) / 6 ≈ 2.3.",
+      lo: 'FL-5.1.4',
+    },
+    {
+      q: "Test cases have priorities (1 highest): TC1 = 2, TC2 = 1, TC3 = 3. TC2 depends on TC3. What is the best execution order?",
+      options: ['TC2, TC1, TC3', 'TC3, TC2, TC1', 'TC1, TC2, TC3', 'TC2, TC3, TC1'],
+      answer: 1,
+      explain: "TC2 has top priority but needs TC3, so TC3 runs first, then TC2, then TC1.",
+      lo: 'FL-5.1.5',
+    },
+    {
+      q: "Which quadrant contains performance and security testing?",
+      options: ['Q1', 'Q2', 'Q3', 'Q4'],
+      answer: 3,
+      explain: "Q4 is technology facing and critiques the product: smoke tests and non-functional tests other than usability.",
+      lo: 'FL-5.1.7',
+    },
+    {
+      q: "Which is a project risk?",
+      options: ['The report totals may be calculated incorrectly', 'A third-party supplier may deliver the API late', 'The app may be slow on older phones', 'Users may find the menu confusing'],
+      answer: 1,
+      explain: "Late delivery from a supplier threatens the project schedule. The others are product risks.",
+      lo: 'FL-5.2.2',
+    },
+    {
+      q: "How does product risk analysis influence testing?",
+      options: ['It decides the programming language', 'It guides the thoroughness, techniques and priority of testing', 'It removes the need for regression testing', 'It replaces test planning'],
+      answer: 1,
+      explain: "Risk analysis shapes test levels, types, techniques, coverage, effort and order.",
+      lo: 'FL-5.2.3',
+    },
+    {
+      q: "Which is an example of test control?",
+      options: ['Counting how many tests have passed', 'Reprioritizing tests after a high-risk area shows many failures', 'Writing the test completion report', 'Archiving testware'],
+      answer: 1,
+      explain: "Control is the corrective action taken based on monitoring information.",
+      lo: 'FL-5.3.1',
+    },
+    {
+      q: "Why is configuration management important for testing?",
+      options: ['It speeds up test execution', 'It lets you identify exactly which versions of the test object and testware were used', 'It assigns defect severity', 'It replaces test management tools'],
+      answer: 1,
+      explain: "CM uniquely identifies and versions items, so results can be reproduced and traced.",
+      lo: 'FL-5.4.1',
+    },
+    {
+      q: "Which information is most important for a developer trying to reproduce a failure from a defect report?",
+      options: ['The tester\'s opinion of the developer', 'Steps to reproduce, test environment, and expected and actual results', 'The project budget', 'The number of tests run that day'],
+      answer: 1,
+      explain: "Clear steps, the environment and expected versus actual results let someone reproduce and fix the defect.",
+      lo: 'FL-5.5.1',
+    },
+    {
+      q: "A team uses a tool that checks code against coding standards without running it. What kind of tool is this?",
+      options: ['Test execution tool', 'Static testing tool', 'Performance testing tool', 'Test management tool'],
+      answer: 1,
+      explain: "Examining code without executing it is static analysis, supported by static testing tools.",
+      lo: 'FL-6.1.1',
+    },
+    {
+      q: "Which is a risk of test automation?",
+      options: ['Consistent execution of the same tests', 'Unrealistic expectations about what the tool can do', 'Faster feedback from CI', 'More objective coverage measures'],
+      answer: 1,
+      explain: "Unrealistic expectations are a recognized risk. The others are benefits.",
+      lo: 'FL-6.2.1',
+    },
+  ]}
+/>
+
+## Scoring yourself
+
+- **32 or more:** you are in good shape. Spend your remaining time on the chapter quizzes for any LO you missed.
+- **26 to 31:** a pass on this paper, but with little margin. Redo the chapter 4 and 5 widgets, where most points sit.
+- **Under 26:** work back through the chapters in order. Every question names its LO, so start with the ones you missed.

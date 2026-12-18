@@ -1,0 +1,50 @@
+---
+/**
+ * Pick test cases and watch statement and branch coverage change.
+ * `lines` is the code; `stmt` marks executable statements. Each test lists the line numbers (1-based)
+ * and branch labels it exercises.
+ */
+export interface Line { text: string; stmt?: boolean }
+export interface CovTest { name: string; lines: number[]; branches: string[] }
+interface Props { id: string; title: string; lines: Line[]; branches: string[]; tests: CovTest[]; lo?: string }
+const { id, title, lines, branches, tests, lo } = Astro.props;
+---
+
+<section class="qpl-box qpl-cov" data-id={id}>
+  <h3>{title}{lo && <span class="qpl-lo">{lo}</span>}</h3>
+  <pre class="qpl-cov-code"><code>{lines.map((l, k) => (
+    <span class:list={['qpl-cov-line', l.stmt && 'is-stmt']} data-line={k + 1}><span class="qpl-cov-no">{String(k + 1).padStart(2, ' ')}</span> {l.text}{'\n'}</span>
+  ))}</code></pre>
+  <fieldset class="qpl-cov-tests">
+    <legend>Tests to run</legend>
+    {tests.map((t, k) => (
+      <label><input type="checkbox" value={k} /> <span>{t.name}</span></label>
+    ))}
+  </fieldset>
+  <p class="qpl-score qpl-cov-out" aria-live="polite"></p>
+  <ul class="qpl-cov-branches">
+    {branches.map((b) => <li data-branch={b}>{b}</li>)}
+  </ul>
+  <script is:inline type="application/json" class="qpl-data" set:html={JSON.stringify({ lines, branches, tests }).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.qpl-cov')) {
+    const { lines, branches, tests } = JSON.parse(box.querySelector('.qpl-data')!.textContent || '{}');
+    const stmts = lines.map((l: any, k: number) => (l.stmt ? k + 1 : 0)).filter(Boolean);
+    const out = box.querySelector<HTMLElement>('.qpl-cov-out')!;
+    const update = () => {
+      const picked = [...box.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => tests[Number(i.value)]);
+      const hitLines = new Set<number>(picked.flatMap((t: any) => t.lines));
+      const hitBranches = new Set<string>(picked.flatMap((t: any) => t.branches));
+      box.querySelectorAll<HTMLElement>('.qpl-cov-line').forEach((el) => el.classList.toggle('is-hit', hitLines.has(Number(el.dataset.line))));
+      box.querySelectorAll<HTMLElement>('.qpl-cov-branches li').forEach((el) => el.classList.toggle('is-right', hitBranches.has(el.dataset.branch!)));
+      const s = stmts.filter((n: number) => hitLines.has(n)).length;
+      const b = branches.filter((x: string) => hitBranches.has(x)).length;
+      const pct = (x: number, y: number) => Math.round((x / y) * 100);
+      out.textContent = `Statement coverage: ${s} of ${stmts.length} (${pct(s, stmts.length)}%). Branch coverage: ${b} of ${branches.length} (${pct(b, branches.length)}%).`;
+    };
+    box.addEventListener('change', update);
+    update();
+  }
+</script>

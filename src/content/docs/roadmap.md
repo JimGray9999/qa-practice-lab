@@ -19,57 +19,21 @@ Status key: **Live** means published, **Planned** means outlined but not written
 
 ## Foundations
 
-### 1. Fundamentals of testing (syllabus chapter 1)
+Every learning objective in the six syllabus chapters is now covered. Each chapter page has explanations,
+interactive widgets, practice problems, flashcards and a quiz.
 
-| Lesson | Objectives | Status |
-| --- | --- | --- |
-| Why we test, and what testing is not | FL-1.1.1, FL-1.1.2, FL-1.2.1, FL-1.2.2 | Planned |
-| Errors, defects, failures and root causes | FL-1.2.3 | Planned |
-| The seven testing principles, with examples | FL-1.3.1 | Planned |
-| Test activities, testware and traceability | FL-1.4.1 to FL-1.4.4 | Planned |
-| Roles, skills, the whole team and independence | FL-1.4.5, FL-1.5.1 to FL-1.5.3 | Planned |
+| Page | Syllabus | Objectives | Status |
+| --- | --- | --- | --- |
+| [Overview](../foundations/) | All chapters | K-levels and exam format | **Live** |
+| [1. Fundamentals of testing](../foundations/01-fundamentals/) | Chapter 1 | FL-1.1.1 to FL-1.5.3 | **Live** |
+| [2. Testing throughout the SDLC](../foundations/02-lifecycle/) | Chapter 2 | FL-2.1.1 to FL-2.3.1 | **Live** |
+| [3. Static testing](../foundations/03-static-testing/) | Chapter 3 | FL-3.1.1 to FL-3.2.5 | **Live** |
+| [4a. Black-box techniques](../foundations/04a-black-box/) | Sections 4.1, 4.2 | FL-4.1.1 to FL-4.2.4 | **Live** |
+| [4b. White-box, experience and ATDD](../foundations/04b-white-box-experience-collaboration/) | Sections 4.3 to 4.5 | FL-4.3.1 to FL-4.5.3 | **Live** |
+| [5a. Test planning](../foundations/05a-planning/) | Section 5.1 | FL-5.1.1 to FL-5.1.7 | **Live** |
+| [5b. Risk, monitoring and defects](../foundations/05b-risk-monitoring-defects/) | Sections 5.2 to 5.5 | FL-5.2.1 to FL-5.5.1 | **Live** |
+| [6. Test tools](../foundations/06-tools/) | Chapter 6 | FL-6.1.1, FL-6.2.1 | **Live** |
+| [Practice exam](../foundations/practice-exam/) | All chapters | 40 original questions | **Live** |
 
-### 2. Testing throughout the lifecycle (chapter 2)
-
-| Lesson | Objectives | Status |
-| --- | --- | --- |
-| How the development model changes testing | FL-2.1.1, FL-2.1.2 | Planned |
-| Test-first, DevOps and shift left | FL-2.1.3 to FL-2.1.5 | Planned |
-| Retrospectives | FL-2.1.6 | Planned |
-| Test levels and test types | FL-2.2.1, FL-2.2.2 | Planned |
-| Confirmation, regression and maintenance testing | FL-2.2.3, FL-2.3.1 | Planned |
-
-### 3. Static testing (chapter 3)
-
-| Lesson | Objectives | Status |
-| --- | --- | --- |
-| What static testing finds and why it pays | FL-3.1.1 to FL-3.1.3 | Planned |
-| Running a review: activities, roles and types | FL-3.2.1 to FL-3.2.5 | Planned |
-
-### 4. Test analysis and design (chapter 4)
-
-| Lesson | Objectives | Status |
-| --- | --- | --- |
-| Choosing a technique family | FL-4.1.1 | Planned |
-| Equivalence partitioning and boundary values | FL-4.2.1, FL-4.2.2 | Practiced in the Sauce Demo lab |
-| Decision tables and state transitions | FL-4.2.3, FL-4.2.4 | Practiced in the Sauce Demo lab |
-| Statement and branch coverage | FL-4.3.1 to FL-4.3.3 | Planned |
-| Error guessing, exploratory and checklist testing | FL-4.4.1 to FL-4.4.3 | Practiced in the Sauce Demo lab |
-| User stories, acceptance criteria and ATDD | FL-4.5.1 to FL-4.5.3 | Planned |
-
-### 5. Managing the test activities (chapter 5)
-
-| Lesson | Objectives | Status |
-| --- | --- | --- |
-| Test plans, entry and exit criteria | FL-5.1.1 to FL-5.1.3 | Planned |
-| Estimation and prioritization | FL-5.1.4, FL-5.1.5 | Planned |
-| The test pyramid and testing quadrants | FL-5.1.6, FL-5.1.7 | Planned |
-| Risk-based testing | FL-5.2.1 to FL-5.2.4 | Planned |
-| Metrics, reports and communicating status | FL-5.3.1 to FL-5.3.3 | Planned |
-| Configuration and defect management | FL-5.4.1, FL-5.5.1 | Planned |
-
-### 6. Test tools (chapter 6)
-
-| Lesson | Objectives | Status |
-| --- | --- | --- |
-| Kinds of test tools, and the benefits and risks of automation | FL-6.1.1, FL-6.2.1 | Planned |
+Ideas for later: a second practice exam, a K3 drill page with fresh technique problems each visit, and a glossary
+page that gathers every flashcard.

@@ -1,0 +1,80 @@
+---
+/**
+ * Sort each item into one of several categories, then check. Works with a tap on phones (a select per item).
+ */
+export interface SortItem {
+  text: string;
+  answer: string; // must match one of the categories
+  why?: string;
+}
+interface Props {
+  id: string;
+  title: string;
+  prompt?: string;
+  categories: string[];
+  items: SortItem[];
+  lo?: string;
+}
+const { id, title, prompt, categories, items, lo } = Astro.props;
+---
+
+<section class="qpl-box qpl-sorter" data-id={id}>
+  <h3>{title}{lo && <span class="qpl-lo">{lo}</span>}</h3>
+  {prompt && <p>{prompt}</p>}
+  <ol class="qpl-sort-list">
+    {
+      items.map((item) => (
+        <li class="qpl-sort-item" data-answer={item.answer}>
+          <span class="qpl-sort-text">{item.text}</span>
+          <select aria-label={`Category for: ${item.text}`}>
+            <option value="">Choose...</option>
+            {categories.map((c) => (
+              <option value={c}>{c}</option>
+            ))}
+          </select>
+          <span class="qpl-feedback" aria-live="polite" hidden />
+          {item.why && <span class="qpl-explain" hidden>{item.why}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="qpl-actions">
+    <button type="button" class="qpl-check">Check</button>
+    <button type="button" class="qpl-reset">Start over</button>
+    <span class="qpl-score" aria-live="polite"></span>
+  </div>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.qpl-sorter')) {
+    const items = [...box.querySelectorAll<HTMLElement>('.qpl-sort-item')];
+    const score = box.querySelector<HTMLElement>('.qpl-score')!;
+    box.querySelector('.qpl-check')!.addEventListener('click', () => {
+      let right = 0;
+      for (const li of items) {
+        const sel = li.querySelector('select')!;
+        const fb = li.querySelector<HTMLElement>('.qpl-feedback')!;
+        const ex = li.querySelector<HTMLElement>('.qpl-explain');
+        li.classList.remove('is-right', 'is-wrong');
+        fb.hidden = false;
+        if (!sel.value) { fb.textContent = 'Pick one.'; if (ex) ex.hidden = true; continue; }
+        const ok = sel.value === li.dataset.answer;
+        if (ok) right++;
+        li.classList.add(ok ? 'is-right' : 'is-wrong');
+        fb.textContent = ok ? 'Correct.' : `Answer: ${li.dataset.answer}.`;
+        if (ex) ex.hidden = false;
+      }
+      score.textContent = `${right} of ${items.length} correct`;
+    });
+    box.querySelector('.qpl-reset')!.addEventListener('click', () => {
+      for (const li of items) {
+        li.querySelector('select')!.value = '';
+        li.classList.remove('is-right', 'is-wrong');
+        li.querySelector<HTMLElement>('.qpl-feedback')!.hidden = true;
+        const ex = li.querySelector<HTMLElement>('.qpl-explain');
+        if (ex) ex.hidden = true;
+      }
+      score.textContent = '';
+    });
+  }
+</script>

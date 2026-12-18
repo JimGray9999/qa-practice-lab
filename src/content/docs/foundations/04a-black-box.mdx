@@ -1,0 +1,292 @@
+---
+title: 4a. Black-box test techniques
+description: Choose a technique family, then practice equivalence partitioning, boundary value analysis, decision tables and state transition testing.
+sidebar:
+  label: '4a. Black-box techniques'
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import Sorter from '../../../components/Sorter.astro';
+import BoundaryExplorer from '../../../components/BoundaryExplorer.astro';
+import StateMachine from '../../../components/StateMachine.astro';
+import Flashcards from '../../../components/Flashcards.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Syllabus sections 4.1 and 4.2:** FL-4.1.1 to FL-4.2.4 · **Time:** about 2 hours
+
+Chapter 4 carries the most exam weight, and its four black-box objectives are K3: you must **apply** the
+techniques, not just describe them. Work every exercise on this page with pencil and paper before you reveal the
+answer. The [Sauce Demo design lesson](../../modules/sauce-demo/02-design-tests/) applies the same techniques to a
+real web shop.
+
+## 4.1 Three families of techniques (FL-4.1.1)
+
+Test techniques help you choose a small, effective set of tests from the endless possibilities, and make that
+choice explainable.
+
+- **Black-box (specification-based)** techniques work from the specified behavior, without looking inside. Tests
+  stay valid when the implementation changes, as long as the behavior does not.
+- **White-box (structure-based)** techniques work from the internal structure, such as code or architecture.
+  They need the design or code before tests can be designed.
+- **Experience-based** techniques use the tester's knowledge and experience. They catch defects the other two
+  can miss, but their results depend heavily on the person doing them.
+
+<Sorter
+  id="ch4a-families"
+  title="Which family?"
+  lo="FL-4.1.1"
+  categories={['Black-box', 'White-box', 'Experience-based']}
+  items={[
+    { text: "Boundary value analysis", answer: 'Black-box' },
+    { text: "Branch testing", answer: 'White-box' },
+    { text: "Exploratory testing", answer: 'Experience-based' },
+    { text: "Decision table testing", answer: 'Black-box' },
+    { text: "Error guessing", answer: 'Experience-based' },
+    { text: "Statement testing", answer: 'White-box' },
+    { text: "State transition testing", answer: 'Black-box' },
+    { text: "Checklist-based testing", answer: 'Experience-based' },
+  ]}
+/>
+
+## 4.2.1 Equivalence partitioning (FL-4.2.1)
+
+Equivalence partitioning (EP) divides data into **partitions** that the test object should process the same way.
+If one value in a partition reveals a defect, any other value should too, so you need only one test per
+partition. Partitions can be **valid** (should be accepted) or **invalid** (should be rejected). They must not
+overlap and must not be empty.
+
+- **Coverage items** are the partitions.
+- **Each Choice coverage** is the simplest rule: every partition of every input is covered by at least one test.
+- Test invalid partitions **one at a time**, so that one invalid value cannot hide another (defect masking).
+
+### Worked example
+
+A ticket site lets you buy **1 to 8 tickets** per order. Whole numbers only.
+
+| Partition | Values | Valid? |
+| --- | --- | --- |
+| Too few | 0 or less | Invalid |
+| Allowed | 1 to 8 | Valid |
+| Too many | 9 or more | Invalid |
+
+Three tests (for example 0, 4 and 12) give 100% EP coverage. Try the explorer below.
+
+<BoundaryExplorer
+  id="ch4a-tickets"
+  title="Tickets per order"
+  field="tickets per order"
+  lo="FL-4.2.1, FL-4.2.2"
+  partitions={[
+    { label: 'Too few', max: 0, valid: false },
+    { label: 'Allowed', min: 1, max: 8, valid: true },
+    { label: 'Too many', min: 9, valid: false },
+  ]}
+/>
+
+## 4.2.2 Boundary value analysis (FL-4.2.2)
+
+Boundary value analysis (BVA) builds on EP for **ordered** partitions. Developers often slip right at the edges
+(`<` instead of `<=`), so BVA tests the minimum and maximum of each partition.
+
+- **Two-value BVA:** each boundary value plus its closest neighbor in the next partition. For 1 to 8 that gives
+  **0, 1, 8, 9**.
+- **Three-value BVA:** each boundary value plus both its neighbors. For 1 to 8 that gives **0, 1, 2, 7, 8, 9**. It
+  is more rigorous and catches some defects two-value BVA misses, for example a condition coded as `x == 8`
+  where `x <= 8` was meant.
+
+Coverage is the number of boundary values (and neighbors) tested divided by the total, as a percentage.
+
+<details>
+<summary>Exercise: a password must be 8 to 64 characters long. List the two-value and three-value BVA tests for length.</summary>
+
+Partitions: 7 or fewer (invalid), 8 to 64 (valid), 65 or more (invalid).
+
+- Two-value BVA: **7, 8, 64, 65** (4 values)
+- Three-value BVA: **7, 8, 9, 63, 64, 65** (6 values)
+
+If your test set used only 8 and 64, two-value BVA coverage would be 2 of 4, which is 50%.
+</details>
+
+<details>
+<summary>Exercise: a thermostat accepts 10.0 to 30.0 °C in steps of 0.5. What are the two-value boundary values?</summary>
+
+The neighbor of a boundary is one step away, so the step size matters: **9.5, 10.0, 30.0, 30.5**.
+</details>
+
+## 4.2.3 Decision table testing (FL-4.2.3)
+
+Decision tables capture business rules where **combinations of conditions** lead to different actions. Each
+column is a rule: one combination of condition values and the actions that follow.
+
+- Conditions are usually true or false (T/F); actions are marked X when they happen.
+- With _n_ boolean conditions the full table has 2<sup>n</sup> columns.
+- A **minimized** (collapsed) table merges columns where a condition makes no difference, marked with a dash.
+  Infeasible combinations are removed.
+- **Coverage items** are the columns with feasible combinations. 100% coverage means one test per column.
+
+### Worked example: free shipping
+
+The rules: members get free shipping. Non-members get free shipping on orders of $50 or more. A promo code gives
+free shipping to anyone, but only on orders of $50 or more.
+
+| Rule | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Member? | T | T | T | T | F | F | F | F |
+| Order $50 or more? | T | T | F | F | T | T | F | F |
+| Promo code? | T | F | T | F | T | F | T | F |
+| **Free shipping** | X | X | X | X | X | X | | |
+| **Charge shipping** | | | | | | | X | X |
+
+<details>
+<summary>Exercise: minimize this table. How many columns remain, and what do they mean?</summary>
+
+Three columns are enough:
+
+| Rule | A | B | C |
+| --- | --- | --- | --- |
+| Member? | T | F | F |
+| Order $50 or more? | - | T | F |
+| Promo code? | - | - | - |
+| **Free shipping** | X | X | |
+| **Charge shipping** | | | X |
+
+For members nothing else matters (rules 1 to 4 merge into A). For non-members the order total decides, and the
+promo code never changes the outcome (5 and 6 merge into B, 7 and 8 into C). Spotting that the promo code is
+redundant is itself a finding to raise with the product owner.
+</details>
+
+## 4.2.4 State transition testing (FL-4.2.4)
+
+A state transition diagram or table models how a system moves between **states** when **events** happen,
+sometimes subject to **guard conditions** and causing **actions**. A state table also shows **invalid
+transitions**: events that should have no effect, or should be rejected, in a given state.
+
+Common coverage criteria:
+
+- **All states coverage:** every state is visited at least once.
+- **Valid transitions coverage** (also called 0-switch coverage): every valid transition is exercised. This is the
+  most widely used criterion. Full valid transitions coverage guarantees all states coverage.
+- **All transitions coverage:** every valid transition is exercised and every invalid transition is attempted.
+  Test each invalid transition separately, so one cannot mask another.
+
+Drive the online-order model below. Try to reach 100% valid transitions coverage with as few runs as you can, and
+fire some events that are not allowed to see invalid transitions.
+
+<StateMachine
+  id="ch4a-order"
+  title="Online order"
+  lo="FL-4.2.4"
+  start="Created"
+  events={['pay', 'cancel', 'ship', 'deliver', 'return']}
+  transitions={[
+    { from: 'Created', event: 'pay', to: 'Paid' },
+    { from: 'Created', event: 'cancel', to: 'Cancelled' },
+    { from: 'Paid', event: 'cancel', to: 'Refunded' },
+    { from: 'Paid', event: 'ship', to: 'Shipped' },
+    { from: 'Shipped', event: 'deliver', to: 'Delivered' },
+    { from: 'Delivered', event: 'return', to: 'Refunded' },
+  ]}
+/>
+
+<details>
+<summary>Exercise: what is the minimum number of test cases for 100% valid transitions coverage, starting from Created each time?</summary>
+
+**Three.** Cancelled and Refunded are final states, so each path ends there:
+
+1. Created, pay, Paid, ship, Shipped, deliver, Delivered, return, Refunded (4 transitions)
+2. Created, cancel, Cancelled (1 transition)
+3. Created, pay, Paid, cancel, Refunded (2 transitions, one of them new)
+
+All states coverage needs only two (paths 1 and 2). Some invalid transitions worth testing: ship in Created,
+return in Shipped, pay in Paid (paying twice).
+</details>
+
+<Aside type="caution" title="Exam habit">
+  When a question asks for the minimum number of tests, check whether each test must start in the initial state
+  and whether any states are final. Those two details change the answer.
+</Aside>
+
+## Practice problems
+
+<details>
+<summary>1. An insurance form accepts driver ages 17 to 99. Which test set gives 100% two-value BVA coverage?</summary>
+
+16, 17, 99 and 100. Any set missing one of those four values is below 100%.
+</details>
+
+<details>
+<summary>2. A field takes a country code from a list of 195 codes. How many EP partitions do you need at minimum?</summary>
+
+At least two: valid codes (any code in the list should behave the same, unless the spec says some differ) and
+invalid codes (anything not on the list). If, say, EU countries get different tax handling, the valid partition
+splits further.
+</details>
+
+<details>
+<summary>3. A decision table has 4 boolean conditions. How many columns does the full table have?</summary>
+
+2<sup>4</sup> = 16. Minimization and infeasible combinations can reduce the number of tests needed.
+</details>
+
+<Flashcards
+  id="ch4a-terms"
+  cards={[
+    { term: 'Equivalence partition', def: 'A subset of values the test object should treat the same way.' },
+    { term: 'Each Choice coverage', def: 'Every partition of every input is exercised by at least one test.' },
+    { term: 'Boundary value', def: 'The smallest or largest value of an ordered partition.' },
+    { term: 'Three-value BVA', def: 'Tests each boundary value and both of its neighbors.' },
+    { term: 'Decision table column', def: 'One rule: a combination of conditions and the actions it causes.' },
+    { term: 'Valid transitions coverage', def: 'Every valid transition in a state model is exercised. Also called 0-switch coverage.' },
+    { term: 'Invalid transition', def: 'An event that is not allowed in the current state. Worth testing on its own.' },
+    { term: 'Guard condition', def: 'A condition that must be true for a transition to happen.' },
+  ]}
+/>
+
+<Quiz
+  id="ch4a-quiz"
+  title="Chapter 4a quiz"
+  questions={[
+    {
+      q: "A discount applies to orders of 3 to 10 items. Using two-value BVA, which set gives full coverage?",
+      options: ['3, 10', '2, 3, 10, 11', '2, 3, 4, 9, 10, 11', '0, 3, 10, 20'],
+      answer: 1,
+      explain: "Two-value BVA tests each boundary (3 and 10) and its neighbor across the edge (2 and 11). The six-value set is three-value BVA.",
+      lo: 'FL-4.2.2',
+    },
+    {
+      q: "A field accepts a month number. Valid months are 1 to 12. What is the minimum number of tests for 100% EP coverage?",
+      options: ['1', '2', '3', '12'],
+      answer: 2,
+      explain: "Three partitions: below 1 (invalid), 1 to 12 (valid), above 12 (invalid). One value from each.",
+      lo: 'FL-4.2.1',
+    },
+    {
+      q: "Why should invalid partitions be tested one at a time?",
+      options: ['It is faster', 'One invalid value can hide the effect of another', 'Tools require it', 'Valid partitions are more important'],
+      answer: 1,
+      explain: "If two invalid values are combined, the first rejection may stop the system from checking the second, masking a defect.",
+      lo: 'FL-4.2.1',
+    },
+    {
+      q: "A decision table has 3 boolean conditions and no infeasible combinations. How many columns does the full table have?",
+      options: ['3', '6', '8', '9'],
+      answer: 2,
+      explain: "2 to the power of 3 is 8.",
+      lo: 'FL-4.2.3',
+    },
+    {
+      q: "Which statement about state transition coverage is true?",
+      options: ['All states coverage guarantees valid transitions coverage', 'Valid transitions coverage guarantees all states coverage', 'All transitions coverage ignores invalid transitions', 'Coverage is measured by the number of events'],
+      answer: 1,
+      explain: "Exercising every valid transition visits every reachable state, but visiting every state can skip transitions.",
+      lo: 'FL-4.2.4',
+    },
+    {
+      q: "Which is an advantage of black-box techniques?",
+      options: ['They need the source code', 'Tests stay useful when the implementation changes but the behavior does not', 'They measure code coverage', 'They depend entirely on tester experience'],
+      answer: 1,
+      explain: "Black-box tests come from specified behavior, so a refactor that keeps behavior the same keeps the tests valid.",
+      lo: 'FL-4.1.1',
+    },
+  ]}
+/>

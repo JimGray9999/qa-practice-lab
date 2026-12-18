@@ -1,0 +1,19 @@
+---
+/** The seven groups of test activities, with planning, monitoring and control running alongside. */
+const acts = ['Analysis', 'Design', 'Implementation', 'Execution', 'Completion'];
+---
+<figure class="qpl-fig">
+  <svg viewBox="0 0 760 190" role="img" aria-label="Test planning, then analysis, design, implementation, execution and completion, with monitoring and control running across all of them.">
+    <rect x="5" y="10" width="750" height="40" rx="8" class="qpl-fig-box qpl-fig-cool" />
+    <text x="380" y="36" text-anchor="middle" class="qpl-fig-text">Test planning sets the approach, then monitoring and control run throughout</text>
+    {acts.map((a, k) => (
+      <g transform={`translate(${k * 152 + 5}, 75)`}>
+        <rect width="130" height="70" rx="10" class="qpl-fig-box" />
+        <text x="65" y="32" text-anchor="middle" class="qpl-fig-title">Test</text>
+        <text x="65" y="54" text-anchor="middle" class="qpl-fig-title">{a.toLowerCase()}</text>
+        {k < 4 && <path d="M132 35 L150 35 M143 28 L150 35 L143 42" class="qpl-fig-arrow" />}
+      </g>
+    ))}
+    <text x="380" y="178" text-anchor="middle" class="qpl-fig-small">Activities often overlap or repeat; in iterative work they loop every sprint (FL-1.4.1, FL-1.4.2).</text>
+  </svg>
+</figure>

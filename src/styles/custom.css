@@ -49,3 +49,72 @@
 }
 .qpl-actions .qpl-reset { border-color: var(--sl-color-gray-5); background: transparent; }
 .qpl-progress, .qpl-score { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+
+/* New widgets */
+.qpl-box {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-block: 1.5rem;
+  background: var(--sl-color-gray-7, var(--sl-color-black));
+}
+.qpl-box h3 { margin-top: 0; }
+.qpl-box select, .qpl-box input[type='number'] {
+  font: inherit;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--sl-color-gray-4);
+  background: var(--sl-color-black);
+  color: var(--sl-color-white);
+}
+.qpl-sort-list, .qpl-seq-list { padding-inline-start: 1.25rem; }
+.qpl-sort-item, .qpl-seq-list li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-block: 0.5rem; }
+.qpl-sort-text, .qpl-seq-text { flex: 1 1 14rem; }
+.qpl-sort-item .qpl-explain { flex-basis: 100%; }
+.is-right > .qpl-feedback, .qpl-seq-list li.is-right .qpl-seq-text { color: var(--sl-color-green); }
+.is-wrong > .qpl-feedback, .qpl-seq-list li.is-wrong .qpl-seq-text { color: var(--sl-color-red); }
+.qpl-seq-btns button, .qpl-sm-events button {
+  padding: 0.25rem 0.6rem; border-radius: 0.3rem; border: 1px solid var(--sl-color-gray-4);
+  background: transparent; color: var(--sl-color-white); cursor: pointer;
+}
+.qpl-sm-events button { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); }
+.qpl-card {
+  display: grid; place-items: center; width: 100%; min-height: 9rem; padding: 1rem;
+  border: 1px solid var(--sl-color-accent); border-radius: 0.6rem; background: var(--sl-color-accent-low);
+  color: var(--sl-color-white); font: inherit; cursor: pointer; text-align: center; margin-block: 0.5rem 0.75rem;
+}
+.qpl-card-term { font-size: var(--sl-text-xl); font-weight: 600; }
+.qpl-card-hint { font-size: var(--sl-text-xs); color: var(--sl-color-gray-2); }
+.qpl-card.is-flipped { background: var(--sl-color-gray-6); }
+.qpl-bva-line { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 0.75rem; }
+.qpl-bva-part { flex: 1 1 8rem; display: grid; gap: 0.15rem; padding: 0.5rem; border-radius: 0.4rem; border: 2px solid transparent; font-size: var(--sl-text-sm); }
+.qpl-bva-part.is-valid { background: color-mix(in srgb, var(--sl-color-green) 18%, transparent); }
+.qpl-bva-part.is-invalid { background: color-mix(in srgb, var(--sl-color-red) 18%, transparent); }
+.qpl-bva-part.is-hit { border-color: var(--sl-color-white); }
+.qpl-bva-input { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.qpl-sm-table tr.is-right td, .qpl-cov-branches li.is-right { color: var(--sl-color-green); }
+.qpl-cov-code { font-size: var(--sl-text-sm); }
+.qpl-cov-line { display: block; }
+.qpl-cov-line.is-stmt { opacity: 0.75; }
+.qpl-cov-line.is-hit { opacity: 1; background: color-mix(in srgb, var(--sl-color-green) 22%, transparent); }
+.qpl-cov-no { color: var(--sl-color-gray-3); user-select: none; }
+.qpl-cov-tests { border: 0; padding: 0; display: grid; gap: 0.35rem; }
+.qpl-cov-tests label { display: flex; gap: 0.5rem; align-items: baseline; }
+.qpl-3pt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
+.qpl-3pt-grid label { display: grid; gap: 0.25rem; font-size: var(--sl-text-sm); }
+.qpl-risk table { font-size: var(--sl-text-sm); }
+.qpl-risk-level[data-level='High'] { color: var(--sl-color-red); font-weight: 600; }
+.qpl-risk-level[data-level='Medium'] { color: var(--sl-color-orange); }
+.qpl-risk-level[data-level='Low'] { color: var(--sl-color-green); }
+.qpl-fig { margin-block: 1.5rem; }
+.qpl-fig svg { width: 100%; height: auto; }
+.qpl-fig-box { fill: var(--sl-color-gray-6); stroke: var(--sl-color-gray-4); stroke-width: 1.5; }
+.qpl-fig-hot { fill: color-mix(in srgb, var(--sl-color-red) 30%, var(--sl-color-gray-6)); }
+.qpl-fig-warm { fill: color-mix(in srgb, var(--sl-color-orange) 30%, var(--sl-color-gray-6)); }
+.qpl-fig-cool { fill: color-mix(in srgb, var(--sl-color-accent) 30%, var(--sl-color-gray-6)); }
+.qpl-fig-title { fill: var(--sl-color-white); font-weight: 700; font-size: 17px; }
+.qpl-fig-text { fill: var(--sl-color-white); font-size: 14px; }
+.qpl-fig-small { fill: var(--sl-color-gray-2); font-size: 12px; }
+.qpl-fig-arrow { stroke: var(--sl-color-accent-high); stroke-width: 2.5; fill: none; }
+.qpl-fig-fo { margin: 0; color: var(--sl-color-gray-2); font-size: 13px; line-height: 1.35; }
+.qpl-fig figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); text-align: center; }
